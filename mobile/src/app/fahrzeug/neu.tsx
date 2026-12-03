@@ -1,12 +1,14 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { Alert } from 'react-native';
+import { Alert, Pressable, Text, View } from 'react-native';
 
+import { Icon } from '@/components/Icon';
 import { MotorcycleForm, type MotorcycleFormResult } from '@/components/MotorcycleForm';
-import { Screen } from '@/components/ui';
+import { Card, IconBadge, Screen, Small } from '@/components/ui';
 import { useAuth } from '@/lib/auth';
 import { createMotorcycle } from '@/lib/data';
 import { useGarage } from '@/lib/garage';
+import { colors } from '@/theme/theme';
 
 export default function NewMotorcycle() {
   const router = useRouter();
@@ -35,6 +37,18 @@ export default function NewMotorcycle() {
 
   return (
     <Screen title="Motorrad hinzufügen" onBack={() => router.back()}>
+      <Pressable onPress={() => router.push('/occasion-kauf')} accessibilityRole="button">
+        <Card style={{ flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14 }}>
+          <IconBadge name="mfk" />
+          <View style={{ flexShrink: 1, gap: 2 }}>
+            <Text style={{ fontSize: 16, fontWeight: '700', color: colors.text }}>Gerade gekauft?</Text>
+            <Small>So meldest du es richtig an</Small>
+          </View>
+          <View style={{ marginLeft: 'auto' }}>
+            <Icon name="weiter" size={20} color={colors.muted} />
+          </View>
+        </Card>
+      </Pressable>
       <MotorcycleForm saving={saving} submitLabel="Speichern" onSubmit={save} />
     </Screen>
   );

@@ -1,6 +1,6 @@
 # MotoAllAbout – Plan in Phasen
 
-Stand: 24.11.2026
+Stand: 03.12.2026
 
 | Phase | Inhalt | Stand |
 |---|---|---|
@@ -10,7 +10,7 @@ Stand: 24.11.2026
 | 4 | Motorrad erfassen (Katalog oder von Hand), bearbeiten, mehrere Motorräder, «Mein Motorrad» | ✅ fertig |
 | 5 | Wartung: Startseite mit Fälligkeiten, km-Stand, Wartung eintragen, Verlauf, Anleitungen und Selbst-Checks, eigene Intervalle, Werkstatt-Termin | ✅ fertig |
 | 6 | Kalender mit Terminen und Fälligkeiten, Termin planen | ✅ fertig |
-| 7 | Tipps & Tricks (Migration 006), Warnleuchten mit Symbolen | ✅ fertig |
+| 7 | Tipps & Tricks (Migration 006), Warnleuchten mit Symbolen, Ratgeber «Occasion kaufen» (Kauf, Anmeldung, Besichtigung; Inhalt in `mobile/src/content/occasionKauf.ts`) | ✅ fertig (Ratgeber 03.12.2026) |
 | 8 | Erinnerungen auf dem Handy (Wartung, Saison, Termine, km-Stand), Einstellungen | ✅ fertig |
 | 9 | Modelldaten vervollständigen (Migrationen 007, 008): 53 geprüft, 23 prüfen, 3 offen (Beta RR 125, Aprilia SX 125 / RS 125 – kein offizielles Handbuch online); Quellen S0–S31; Händler-E-Mails vorbereitet (`haendler-mails.md` im Projekt) | ✅ 23.11.2026 |
 | 10 | Test mit Expo Go im Android-Emulator (Mac, Android Studio), Anleitung in `mobile/README.md`; iPhone erst mit Apple-Entwicklerkonto (App Store hat nur Expo Go SDK 54) | 🔄 Test läuft |

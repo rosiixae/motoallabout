@@ -33,6 +33,16 @@ export default function Tipps() {
         </Card>
       </Pressable>
 
+      <Pressable onPress={() => router.push('/occasion-kauf')} accessibilityRole="button">
+        <Card style={{ flexDirection: 'row', alignItems: 'center', gap: 14, backgroundColor: '#101215', borderColor: '#101215' }}>
+          <Icon name="mfk" size={28} color="#FFB020" />
+          <View style={{ flexShrink: 1 }}>
+            <Text style={{ color: colors.white, fontSize: 17, fontWeight: '700' }}>Occasion kaufen</Text>
+            <Text style={{ color: '#C9CDC8', fontSize: 13 }}>Besichtigen, Papiere, anmelden</Text>
+          </View>
+        </Card>
+      </Pressable>
+
       {categories.length > 0 ? (
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }}>
           <Chip label="Alle" selected={!category} onPress={() => setCategory(null)} />
