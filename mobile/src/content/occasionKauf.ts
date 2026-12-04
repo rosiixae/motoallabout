@@ -199,6 +199,8 @@ export const checklist: ChecklistGroup[] = [
     title: 'Mitnehmen',
     items: [
       { text: 'Taschenlampe, Lappen, Profiltiefenmesser' },
+      { text: 'Schieblehre (Messschieber)', hint: 'Damit misst du, wie dick die Bremsscheiben noch sind.' },
+      { text: 'Multimeter', hint: 'Damit misst du die Spannung der Batterie.' },
       { text: 'Begleitperson, die sich auskennt' },
       { text: 'Helm, Schutzkleidung, Führerausweis für die Probefahrt' },
     ],
@@ -218,6 +220,10 @@ export const checklist: ChecklistGroup[] = [
       { text: 'Gabel trocken, nicht ölig an den Dichtungen' },
       { text: 'Lenker dreht leicht von links nach rechts, rastet nicht ein' },
       { text: 'Bremsscheiben ohne tiefe Rillen, Beläge nicht abgefahren' },
+      {
+        text: 'Bremsscheiben mit der Schieblehre messen',
+        hint: 'Die Mindestdicke steht auf der Scheibe, z. B. «MIN TH 4.5». Ist die Scheibe gleich dünn oder dünner, muss sie ersetzt werden.',
+      },
       { text: 'Kette lässt sich hinten nicht weit abziehen, Zähne am Ritzel nicht spitz' },
       { text: 'Reifen: Profil mind. 1,6 mm, keine Risse', hint: 'Die DOT-Nummer zeigt das Alter. Ab etwa 5 bis 6 Jahren ersetzen.' },
     ],
@@ -227,6 +233,10 @@ export const checklist: ChecklistGroup[] = [
     items: [
       { text: 'Keine Sturzspuren', hint: 'Kratzer an Hebeln, Spiegeln, Lenkerenden, Fussrasten, Verkleidung' },
       { text: 'Alle Lichter, Blinker, Hupe gehen, Warnleuchten gehen nach dem Start aus' },
+      {
+        text: 'Batterie mit dem Multimeter messen',
+        hint: 'Motor aus: etwa 12,5 bis 12,8 Volt ist gut, unter 12,2 Volt ist die Batterie schwach. Motor läuft: etwa 13,5 bis 14,5 Volt heisst, sie wird richtig geladen.',
+      },
       { text: 'Umbauten (z. B. Auspuff) sind zugelassen oder im Ausweis eingetragen' },
     ],
   },
