@@ -106,6 +106,7 @@ export default function Profil() {
         <ListRow label="Persönliche Angaben" onPress={() => router.push('/profil/angaben')} />
         <ListRow label="Meine Motorräder" onPress={() => router.push('/motorrad')} />
         <ListRow label="Erinnerungen" onPress={() => router.push('/profil/erinnerungen')} />
+        <ListRow label="Meine Daten herunterladen" onPress={() => router.push('/konto/daten')} />
         <ListRow label="Woher die Werte stammen" onPress={() => router.push('/profil/quellen')} last={!isAdmin} />
         {isAdmin ? <ListRow label="Admin" onPress={() => router.push('/admin')} last /> : null}
       </Card>
