@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { AppState, Linking, Switch, View } from 'react-native';
+import { AppState, Linking, Platform, Switch, View } from 'react-native';
 
 import { Body, Button, Card, Chip, ErrorBox, H2, Loading, Screen, Small } from '@/components/ui';
 import { useAuth } from '@/lib/auth';
@@ -78,7 +78,11 @@ export default function Erinnerungen() {
 
   return (
     <Screen title="Erinnerungen" onBack={() => router.back()}>
-      {!permission ? (
+      {Platform.OS === 'web' ? (
+        <Card style={{ backgroundColor: colors.warningSoft, borderColor: '#FCD34D' }}>
+          <Body>In der Web-Version gibt es noch keine Mitteilungen. Deine Einstellungen werden gespeichert und gelten in der Handy-App.</Body>
+        </Card>
+      ) : !permission ? (
         <Card style={{ backgroundColor: colors.warningSoft, borderColor: '#FCD34D' }}>
           <Body>Mitteilungen sind für MotoAllAbout ausgeschaltet. Du kannst sie in den Einstellungen deines Handys einschalten.</Body>
           <Button label="Einstellungen öffnen" variant="secondary" onPress={() => Linking.openSettings()} />

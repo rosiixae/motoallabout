@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { Alert, Pressable, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 
 import { Icon } from '@/components/Icon';
 import { Body, Button, Card, ListRow, Screen, Small } from '@/components/ui';
@@ -9,6 +9,7 @@ import { getProfile } from '@/lib/data';
 import { useFocusData } from '@/lib/hooks';
 import { supabase } from '@/lib/supabase';
 import { accentThemes, colors, useTheme, type AccentName } from '@/theme/theme';
+import { Alert } from '@/lib/alert';
 
 export default function Profil() {
   const router = useRouter();

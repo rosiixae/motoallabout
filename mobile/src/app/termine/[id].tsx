@@ -1,6 +1,6 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
-import { Alert, Linking, Text, View } from 'react-native';
+import { Linking, Text, View } from 'react-native';
 
 import { Body, Button, Card, ErrorBox, H2, Loading, Screen, Small } from '@/components/ui';
 import { deleteCalendarEvent, getCalendarEvent } from '@/lib/data';
@@ -8,6 +8,7 @@ import { formatDate, toIsoDate } from '@/lib/format';
 import { useFocusData } from '@/lib/hooks';
 import { inviteByMail, mapsUrl, routeUrl, shareInvite, telUrl, websiteUrl } from '@/lib/links';
 import { colors, useTheme } from '@/theme/theme';
+import { Alert } from '@/lib/alert';
 
 const typeText = { workshop_appointment: 'Werkstatt-Termin', maintenance: 'Wartung', tour: 'Ausfahrt', other: 'Termin' } as const;
 const weekdays = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];

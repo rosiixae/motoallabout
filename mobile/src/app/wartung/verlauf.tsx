@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { Alert, Pressable, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 
 import { Body, Card, ErrorBox, Loading, Screen, Small } from '@/components/ui';
 import { deleteMaintenanceEvent, getMaintenanceEvents, getTaskTypes, motorcycleTitle } from '@/lib/data';
@@ -7,6 +7,7 @@ import { formatDate, formatKm, formatNumber } from '@/lib/format';
 import { useGarage } from '@/lib/garage';
 import { useFocusData } from '@/lib/hooks';
 import { colors } from '@/theme/theme';
+import { Alert } from '@/lib/alert';
 
 const whoText = { self: 'Selbst gemacht', workshop: 'Werkstatt', other: 'Jemand anderes' } as const;
 

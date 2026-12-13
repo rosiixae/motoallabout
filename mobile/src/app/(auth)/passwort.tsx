@@ -3,7 +3,7 @@ import { useState } from 'react';
 
 import { Body, Button, Card, ErrorBox, Field, Screen } from '@/components/ui';
 import { authErrorText } from '@/lib/auth';
-import { supabase } from '@/lib/supabase';
+import { supabase, webRedirect } from '@/lib/supabase';
 
 export default function ForgotPassword() {
   const router = useRouter();
@@ -16,7 +16,10 @@ export default function ForgotPassword() {
     setError(null);
     if (!email.trim()) return setError('Bitte deine E-Mail eingeben.');
     setBusy(true);
-    const { error: err } = await supabase.auth.resetPasswordForEmail(email.trim());
+    const { error: err } = await supabase.auth.resetPasswordForEmail(email.trim(), {
+      // Im Browser direkt zu den Angaben, dort ein neues Passwort setzen
+      redirectTo: webRedirect('/profil/angaben'),
+    });
     setBusy(false);
     if (err) return setError(authErrorText(err.message));
     setSent(true);

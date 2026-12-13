@@ -4,7 +4,7 @@ import { KeyboardAvoidingView, Platform } from 'react-native';
 
 import { Body, Button, Card, ErrorBox, Field, H2, Screen } from '@/components/ui';
 import { authErrorText } from '@/lib/auth';
-import { supabase } from '@/lib/supabase';
+import { supabase, webRedirect } from '@/lib/supabase';
 
 export default function Register() {
   const router = useRouter();
@@ -25,7 +25,7 @@ export default function Register() {
     const { data, error: err } = await supabase.auth.signUp({
       email: email.trim(),
       password,
-      options: { data: { display_name: name.trim() || null } },
+      options: { data: { display_name: name.trim() || null }, emailRedirectTo: webRedirect('/') },
     });
     setBusy(false);
     if (err) return setError(authErrorText(err.message));
