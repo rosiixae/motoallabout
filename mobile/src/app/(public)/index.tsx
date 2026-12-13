@@ -13,6 +13,14 @@ const legalLinks = [
   { href: '/kontakt', label: 'Kontakt' },
 ] as const;
 
+const features = [
+  'Wartung im Blick: Fälligkeiten nach Datum und Kilometern',
+  'Kalender für Service, MFK und Termine',
+  'Warnleuchten einfach erklärt',
+  'Ratgeber für den Kauf einer Occasion',
+  'Tipps für Pflege und Saison',
+];
+
 export default function Landing() {
   return (
     <StartGate>
@@ -23,7 +31,11 @@ export default function Landing() {
           <Button label="Anmelden" variant="secondary" onPress={() => router.push('/login')} />
         </View>
         <H2>Funktionen</H2>
-        <Body muted>Platzhalter: Hier stellt die Landingpage die Funktionen vor.</Body>
+        <View style={{ gap: 6 }}>
+          {features.map((f) => (
+            <Body key={f}>• {f}</Body>
+          ))}
+        </View>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 16 }} accessibilityRole="navigation">
           {legalLinks.map((l) => (
             <Link key={l.href} href={l.href}>

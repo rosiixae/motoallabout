@@ -17,7 +17,7 @@ Jeder Workstream (WS) führt hier seine eigene Datei `<ws>.md` mit Stand, Entsch
 
 1. **Design-neutral bauen**: nur Bausteine aus `mobile/src/components/ui.tsx` und Farben/Schriften aus `mobile/src/theme/theme.tsx`. Keine neuen fest codierten Farben, Schriften oder Abstände. Neue wiederverwendbare Bausteine kommen additiv in `ui.tsx`. So lässt sich das Designkit später an einer Stelle einspielen.
 2. **Eigene Ordner**: jeder Workstream arbeitet in seinen Ordnern (Tabelle unten). Geteilte Dateien (`_layout.tsx`, `types.ts`, `ui.tsx`) nur additiv ändern.
-3. **Migrationen**: Dateiname `YYYYMMDDHHMMSS_<nr>_<name>.sql`, Nummer aus dem Bereich des Workstreams. Jede neue Tabelle mit RLS und ausdrücklichen `grant`s (das Schema vergibt keine Rechte automatisch, siehe Migration 001). Danach Security Advisors prüfen.
+3. **Migrationen**: Dateiname `YYYYMMDDHHMMSS_<nr>_<name>.sql`, Nummer aus dem Bereich des Workstreams. Jede neue Tabelle mit RLS und ausdrücklichen `grant`s (das Schema vergibt keine Rechte automatisch, siehe Migration 001). Der Zeitstempel muss eindeutig sein: vor dem Push mit `main` und den offenen PRs vergleichen (`supabase/migrations/`). Danach Security Advisors prüfen.
 4. **Doku**: in `docs/arbeitspakete/<ws>.md`, nicht in `ROADMAP.md`.
 5. **Texte**: Deutsch, Schweizer Schreibweise (kein ß), einfach.
 6. **PRs**: klein halten (ein Paket = ein PR). PR-Agent und QM-Agent müssen beide GO geben, erst dann mergen.

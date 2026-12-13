@@ -21,5 +21,5 @@ export function PublicPage({ title, children }: { title: string; children: React
 
 /** Hinweis, solange eine Seite nur ein Platzhalter ist. */
 export function PlaceholderNote() {
-  return <Body muted>Diese Seite ist noch ein Platzhalter. Der Inhalt folgt.</Body>;
+  return <Body muted>Der Inhalt folgt in Kürze.</Body>;
 }
