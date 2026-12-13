@@ -26,11 +26,11 @@ export const datenschutz: LegalDoc = {
       blocks: [
         {
           list: [
-            'Konto: E-Mail-Adresse und Passwort (das Passwort nur verschlüsselt, wir können es nicht lesen), Datum der Registrierung und der letzten Anmeldung, Zeitpunkt und Version deiner Zustimmung zu Nutzungsbedingungen und Datenschutz.',
+            'Konto: E-Mail-Adresse und Passwort (das Passwort nur als unumkehrbarer Hash, wir können es nicht lesen), Datum der Registrierung und der letzten Anmeldung, Zeitpunkt und Version deiner Zustimmung zu Nutzungsbedingungen und Datenschutz.',
             'Profil: Name, falls du einen angibst, Land, Masseinheit und auf Wunsch seit wann du fährst.',
             'Motorräder: Marke, Modell, Jahrgang, Übername, Farbe, Kaufdatum, Kilometerstände.',
             'Wartung und Termine: erledigte Arbeiten mit Datum und Kilometerstand, Notizen, Kalendertermine.',
-            'Einstellungen: zum Beispiel, ob und wann du an Wartungen erinnert werden willst.',
+            'Einstellungen: zum Beispiel, ob und wann du an Wartungen erinnert werden willst. Erinnerungen in der Handy-App plant das Handy selbst, dafür werden keine Daten an weitere Dienste geschickt.',
             'Nutzungsereignisse: Name des Ereignisses (z. B. «Motorrad erfasst»), Zeit, Plattform (Web, Android, iPhone), deine Konto-ID und wenige Zusatzwerte ohne Inhalte. Siehe Ziffer 4.',
             'Technische Daten: Beim Aufruf der Seite speichern unsere Anbieter in Protokollen unter anderem IP-Adresse, Zeit, aufgerufene Adresse und Browser. Das ist für Betrieb und Sicherheit nötig.',
             'Nachrichten an uns: Wenn du uns schreibst, deine E-Mail-Adresse, deinen Namen, falls angegeben, und den Inhalt der Nachricht.',
@@ -90,6 +90,7 @@ export const datenschutz: LegalDoc = {
             'Konto und alle Daten in der App: bis du dein Konto löschst. Das geht jederzeit im Profil unter «Konto löschen». Dabei werden Profil, Motorräder, Wartungen, Kilometerstände, Termine und Einstellungen gelöscht.',
             'Nutzungsereignisse: ohne Konto-ID weiter als anonyme Statistik (Ziffer 4).',
             'Nachrichten an uns: bis die Anfrage erledigt ist, danach höchstens zwei Jahre für Rückfragen.',
+            'Sperren oder löschen wir ein Konto (zum Beispiel bei Missbrauch oder auf deinen Wunsch), halten wir E-Mail-Adresse, Datum und Aktion in einem internen Protokoll fest, als Nachweis. Die E-Mail-Adresse wird daraus nach 12 Monaten automatisch entfernt.',
             'Technische Protokolle: nur kurz, nach den Fristen unserer Anbieter.',
             'Gesicherte Kopien (Backups) der Datenbank werden nach den Fristen des Anbieters überschrieben.',
           ],
@@ -116,7 +117,7 @@ export const datenschutz: LegalDoc = {
     {
       heading: '9. Sicherheit',
       blocks: [
-        'Die Verbindung zur App ist verschlüsselt (HTTPS). In der Datenbank sieht jede Person nur ihre eigenen Daten. Das ist technisch abgesichert, nicht nur in der App. Passwörter speichern wir nur verschlüsselt.',
+        'Die Verbindung zur App ist verschlüsselt (HTTPS). In der Datenbank sieht jede Person nur ihre eigenen Daten. Das ist technisch abgesichert, nicht nur in der App. Passwörter speichern wir nur als unumkehrbaren Hash.',
       ],
     },
     {
