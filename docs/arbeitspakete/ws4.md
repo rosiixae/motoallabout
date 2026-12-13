@@ -6,7 +6,7 @@ Stand: 13.12.2026 · Bereich: `mobile/src/app/admin/**`, `mobile/src/lib/admin/*
 
 | Paket | Inhalt | Stand |
 |---|---|---|
-| 4.1 | Übersicht: Kennzahlen und Verlauf | PR offen |
+| 4.1 | Übersicht: Kennzahlen und Verlauf | gemergt (#8), Migration 040 live |
 | 4.2 | Nutzerliste: suchen, Detail, sperren, löschen | PR offen |
 | 4.3 | Modellkatalog und von Hand erfasste Motorräder | folgt |
 | 4.4 | Inhalte: Tipps und Warnleuchten | folgt |
@@ -47,4 +47,4 @@ Stand: 13.12.2026 · Bereich: `mobile/src/app/admin/**`, `mobile/src/lib/admin/*
 - `/admin/nutzer/[id]`: Angaben, Nutzung, Motorräder, Knöpfe «Konto sperren»/«Sperre aufheben» und «Konto löschen», beide mit Rückfrage.
 
 ## Offen
-- Nach dem Merge: Migration 040 auf Supabase einspielen, danach Security Advisors prüfen.
+- Nach dem Merge von 4.2: Migration 041 einspielen (Version auf 20261213230041 setzen), Advisors prüfen. Die Advisor-Warnung «authenticated kann security definer ausführen» ist bei den admin_*-Funktionen gewollt (sie prüfen is_admin()).
