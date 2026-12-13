@@ -6,6 +6,7 @@ import { Icon } from '@/components/Icon';
 import { Body, Button, Card, ListRow, Screen, Small } from '@/components/ui';
 import { useAuth } from '@/lib/auth';
 import { getProfile } from '@/lib/data';
+import { useIsAdmin } from '@/lib/roles';
 import { useFocusData } from '@/lib/hooks';
 import { supabase } from '@/lib/supabase';
 import { accentThemes, colors, useTheme, type AccentName } from '@/theme/theme';
@@ -17,6 +18,7 @@ export default function Profil() {
   const { accent, accentName, setAccentName } = useTheme();
   const profile = useFocusData(() => (userId ? getProfile(userId) : Promise.resolve(null)), [userId]);
   const [deleting, setDeleting] = useState(false);
+  const { isAdmin } = useIsAdmin();
 
   function signOut() {
     Alert.alert('Abmelden?', 'Deine Daten bleiben gespeichert.', [
@@ -104,7 +106,8 @@ export default function Profil() {
         <ListRow label="Persönliche Angaben" onPress={() => router.push('/profil/angaben')} />
         <ListRow label="Meine Motorräder" onPress={() => router.push('/motorrad')} />
         <ListRow label="Erinnerungen" onPress={() => router.push('/profil/erinnerungen')} />
-        <ListRow label="Woher die Werte stammen" onPress={() => router.push('/profil/quellen')} last />
+        <ListRow label="Woher die Werte stammen" onPress={() => router.push('/profil/quellen')} last={!isAdmin} />
+        {isAdmin ? <ListRow label="Admin" onPress={() => router.push('/admin')} last /> : null}
       </Card>
 
       <Button label="Abmelden" variant="secondary" onPress={signOut} />
