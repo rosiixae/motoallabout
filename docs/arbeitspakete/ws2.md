@@ -27,3 +27,15 @@ Stand: 13.12.2026
 - Versprechen: Aussagen wie «keine Werbung», «kein Datenverkauf», «Grundfunktionen bleiben gratis» stehen nicht drin, bis Rosalie sie bestätigt.
 - Aufbewahrung Kontakt-Nachrichten «höchstens zwei Jahre»: braucht eine Löschroutine (mit 2.4 bzw. WS4 umsetzen).
 - Nutzungsbedingungen: Richtwerte statt Werkstatt, Konto, Verbote, Inhalte, Verfügbarkeit, Haftung soweit gesetzlich zulässig, Änderungen, Schweizer Recht.
+
+## 2.4 Kontaktformular (Migration 020)
+- Seite `/kontakt` (`app/(public)/kontakt.tsx`): Name (freiwillig), E-Mail (eingeloggt vorausgefüllt), Nachricht. Logik und Prüfung in `mobile/src/lib/contact.ts` mit Tests `contact.test.ts`.
+- Tabelle `contact_messages` (`supabase/migrations/20261213220020_020_contact_messages.sql`):
+  - Schreiben: alle (anon und eingeloggt), aber nur die Spalten `name`, `email`, `message`. `user_id` (eingeloggt automatisch), `status`, `created_at` setzt der Trigger.
+  - Lesen, Status ändern (`status`, `handled_at`), Löschen: nur Admins (`is_admin()`). Für das Postfach in WS4.6.
+  - Spam-Schutz in der Datenbank: höchstens 3 Nachrichten pro E-Mail und Stunde, 30 insgesamt in 10 Minuten (Fehler `too many messages`, Hint `rate_limit_email`/`rate_limit_global`). In der App zusätzlich Honigtopf-Feld und Mindestzeit 3 s; Bots sehen «Danke», es wird nichts gesendet.
+  - Nachteil des Gesamt-Limits: Ein Angriff kann das Formular für 10 Minuten sperren. Reicht für den Start; bei Bedarf Turnstile (WS3.5) oder Edge Function.
+  - Aufbewahrung: Der Trigger löscht bei jeder neuen Nachricht ältere als 2 Jahre (es gibt kein `pg_cron`). Passt zur Datenschutzerklärung.
+- Getestet lokal mit Postgres 16 und nachgebauten Supabase-Rollen: Rechte, Regeln, Limits, Aufräumen.
+- Benachrichtigung bei neuer Nachricht (z. B. E-Mail an Rosalie) gibt es noch nicht: mit WS4-Postfach bzw. E-Mail-Dienst (WS3/WS7).
+- Sobald die echte E-Mail in `anbieter.ts` steht (`complete: true`), zeigt die Seite sie oben an.
