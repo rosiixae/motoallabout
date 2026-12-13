@@ -34,9 +34,15 @@ Stand: 13.12.2026
 - Tabelle `contact_messages` (`supabase/migrations/20261213235020_020_contact_messages.sql`):
   - Schreiben: alle (anon und eingeloggt), aber nur die Spalten `name`, `email`, `message`. `user_id` (eingeloggt automatisch), `status`, `created_at` setzt der Trigger.
   - Lesen, Status ändern (`status`, `handled_at`), Löschen: nur Admins (`is_admin()`). Für das Postfach in WS4.6.
-  - Spam-Schutz in der Datenbank: höchstens 3 Nachrichten pro E-Mail und Stunde, 30 insgesamt in 10 Minuten (Fehler `too many messages`, Hint `rate_limit_email`/`rate_limit_global`). In der App zusätzlich Honigtopf-Feld und Mindestzeit 3 s; Bots sehen «Danke», es wird nichts gesendet.
+  - Spam-Schutz in der Datenbank: höchstens 3 Nachrichten pro E-Mail und Stunde, 30 insgesamt in 10 Minuten (Fehler `too many messages`, Hint `rate_limit_email`/`rate_limit_global`). In der App zusätzlich ein Honigtopf-Feld (ausgefüllt: «Danke» anzeigen, nichts senden) und eine Mindestzeit von 3 s (zu schnell: Hinweis, beim zweiten Klick wird gesendet, damit keine echte Nachricht verloren geht).
   - Nachteil des Gesamt-Limits: Ein Angriff kann das Formular für 10 Minuten sperren. Reicht für den Start; bei Bedarf Turnstile (WS3.5) oder Edge Function.
-  - Aufbewahrung: Der Trigger löscht bei jeder neuen Nachricht ältere als 2 Jahre (es gibt kein `pg_cron`). Passt zur Datenschutzerklärung.
+  - Aufbewahrung: Der Trigger löscht bei jeder neuen Nachricht ältere als 2 Jahre. Kommt `pg_cron` (WS4, PR #11), zusätzlich einen täglichen Job anlegen, damit auch ohne neue Nachrichten gelöscht wird.
 - Getestet lokal mit Postgres 16 und nachgebauten Supabase-Rollen: Rechte, Regeln, Limits, Aufräumen.
-- Benachrichtigung bei neuer Nachricht (z. B. E-Mail an Rosalie) gibt es noch nicht: mit WS4-Postfach bzw. E-Mail-Dienst (WS3/WS7).
+- **Nachrichten lesen, bis das Postfach in WS4 (4.6) da ist** (Anleitung für Rosalie):
+  1. https://supabase.com/dashboard öffnen, Projekt «MotoAllAbout» wählen.
+  2. Links «Table Editor», Tabelle `contact_messages`. Neueste oben: nach `created_at` absteigend sortieren.
+  3. Antworten per E-Mail an die Adresse in `email`. Danach `status` auf `erledigt` setzen (und `handled_at` auf jetzt).
+  4. Neue Nachrichten finden: Filter `status = neu`.
+- Postfach im Admin-Dashboard und Kachel «Neue Nachrichten» auf `/admin`: WS4 (4.6) ist informiert; die Tabelle ist dafür vorbereitet (Admin darf lesen, Status setzen, löschen).
+- Benachrichtigung per E-Mail bei neuer Nachricht gibt es noch nicht: braucht den E-Mail-Dienst (WS3/WS7).
 - Sobald die echte E-Mail in `anbieter.ts` steht (`complete: true`), zeigt die Seite sie oben an.

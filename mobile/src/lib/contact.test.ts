@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { contactErrorMessage, looksLikeBot, MIN_FILL_MS, toContactRow, validateContact } from './contact';
+import { contactErrorMessage, isHoneypotFilled, isTooFast, MIN_FILL_MS, toContactRow, validateContact } from './contact';
 
 test('validateContact: gültige Eingabe ohne Fehler', () => {
   assert.deepEqual(validateContact({ name: '', email: 'a@b.ch', message: 'Hallo zusammen!' }), {});
@@ -19,10 +19,11 @@ test('validateContact: Nachricht zu kurz oder zu lang, Name zu lang', () => {
   assert.ok(validateContact({ name: 'x'.repeat(101), email: 'a@b.ch', message: 'Hallo zusammen!' }).name);
 });
 
-test('looksLikeBot: Honigtopf oder zu schnell', () => {
-  assert.equal(looksLikeBot('', 0, MIN_FILL_MS + 1), false);
-  assert.equal(looksLikeBot('http://spam', 0, MIN_FILL_MS + 1), true);
-  assert.equal(looksLikeBot('', 0, 500), true);
+test('isHoneypotFilled und isTooFast', () => {
+  assert.equal(isHoneypotFilled(''), false);
+  assert.equal(isHoneypotFilled(' http://spam '), true);
+  assert.equal(isTooFast(0, MIN_FILL_MS + 1), false);
+  assert.equal(isTooFast(0, 500), true);
 });
 
 test('toContactRow: trimmt, E-Mail klein, leerer Name null', () => {

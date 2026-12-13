@@ -25,13 +25,20 @@ export function validateContact(input: ContactInput): ContactErrors {
   return errors;
 }
 
-/**
- * Bot-Verdacht: verstecktes Feld ausgefüllt (Honigtopf) oder zu schnell abgeschickt.
- * Dann tut die App so, als wäre alles gesendet, schickt aber nichts.
- */
-export function looksLikeBot(honeypot: string, startedAt: number, now: number): boolean {
-  return honeypot.trim() !== '' || now - startedAt < MIN_FILL_MS;
+/** Honigtopf ausgefüllt: sehr wahrscheinlich ein Bot. Die App zeigt «Danke», schickt aber nichts. */
+export function isHoneypotFilled(honeypot: string): boolean {
+  return honeypot.trim() !== '';
 }
+
+/**
+ * Zu schnell abgeschickt (unter MIN_FILL_MS). Kann auch ein Mensch sein
+ * (z. B. Autofill), darum nicht still verwerfen, sondern um einen zweiten Klick bitten.
+ */
+export function isTooFast(startedAt: number, now: number): boolean {
+  return now - startedAt < MIN_FILL_MS;
+}
+
+export const TOO_FAST_MESSAGE = 'Bitte prüfe deine Nachricht noch einmal und tippe dann erneut auf «Nachricht senden».';
 
 /** Werte für die Datenbank: getrimmt, leerer Name als null. */
 export function toContactRow(input: ContactInput) {

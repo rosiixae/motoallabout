@@ -9,7 +9,9 @@ import { useAuth } from '@/lib/auth';
 import {
   CONTACT_LIMITS,
   contactErrorMessage,
-  looksLikeBot,
+  isHoneypotFilled,
+  isTooFast,
+  TOO_FAST_MESSAGE,
   toContactRow,
   validateContact,
   type ContactErrors,
@@ -38,8 +40,14 @@ export default function KontaktSeite() {
     setErrors(found);
     if (Object.keys(found).length > 0) return;
 
-    if (looksLikeBot(honeypot, startedAt.current, Date.now())) {
+    if (isHoneypotFilled(honeypot)) {
       setSent(true); // Bots merken nichts, gesendet wird aber nichts.
+      return;
+    }
+    if (isTooFast(startedAt.current, Date.now())) {
+      // Kein stilles Verwerfen: Menschen schicken einfach nochmals.
+      startedAt.current = 0;
+      setSendError(TOO_FAST_MESSAGE);
       return;
     }
 
