@@ -17,3 +17,12 @@ Stand: 13.12.2026
 - `PageHead`: Seitentitel über `expo-router/head` (z. B. «Impressum · MotoAllAbout»). Beschreibung und Canonical-Link ändern die vorhandenen Tags in `index.html` (keine Duplikate); der Canonical-Pfad kommt aus `usePathname()`, jede Unterseite zeigt auf sich selbst.
 - Adresse steht an zwei Stellen fest: `SITE_URL` in `landing.ts` und in `index.html`/`robots.txt`/`sitemap.xml`. Bei eigener Domain (WS7.1) alle anpassen.
 - **Statisches Rendern geprüft, bewusst nicht umgestellt**: `web.output: "static"` würde den Build und die Rewrites in `vercel.json` (WS7) ändern, und `StartGate` liest die Anmeldung erst im Browser. Google führt JavaScript aus; Teilen-Vorschauen (WhatsApp usw.) lesen nur `index.html`, und dort stehen die Landing-Angaben. Wieder prüfen, wenn die Seite in der Suche schlecht erscheint.
+
+## 2.3 Rechtsseiten (Entwurf, rechtlich prüfen lassen)
+- Texte als Daten in `mobile/src/content/legal/`: `datenschutz.ts`, `impressum.ts`, `nutzungsbedingungen.ts`, Aufbau in `types.ts`. Darstellung über `LegalPage` in `PublicPage.tsx`; die Seiten in `app/(public)/` sind nur noch Einzeiler.
+- **Anbieter-Angaben an einer Stelle**: `content/legal/anbieter.ts` (Name, Adresse, E-Mail, Gerichtsstand). Solange `complete: false`, zeigen alle Rechtsseiten oben «Entwurf». Wenn Rosalie die Angaben liefert (Fragebogen «anbieter», «kontakt»): dort eintragen, `complete: true`, `LEGAL_UPDATED` anpassen, Rechtsseiten in `sitemap.xml` aufnehmen.
+- Datenschutz nach revDSG (Art. 19 ff.) und DSGVO: Verantwortliche, Datenarten, Zwecke und Rechtsgrundlagen, eigene Statistik `app_events` (Hinweis aus WS1: Datenarten, Zweck, Konto-ID wird beim Löschen entfernt), lokaler Speicher statt Cookies, Auftragsbearbeiter Supabase (EU, Irland, `eu-west-1`) und Vercel, Übermittlung USA (DPF bzw. Standardvertragsklauseln), Aufbewahrung, Rechte, EDÖB, Sicherheit.
+- **Muss nachgeführt werden**, sobald es live ist: E-Mail-Dienst/SMTP (WS3/WS7), Web-Push (WS5), Fehler-Monitoring und Besucherstatistik (WS7), Fotos/Belege (WS6), Zahlungen/Stripe (WS9, plus eigene Abo-Bedingungen).
+- Versprechen: Aussagen wie «keine Werbung», «kein Datenverkauf», «Grundfunktionen bleiben gratis» stehen nicht drin, bis Rosalie sie bestätigt.
+- Aufbewahrung Kontakt-Nachrichten «höchstens zwei Jahre»: braucht eine Löschroutine (mit 2.4 bzw. WS4 umsetzen).
+- Nutzungsbedingungen: Richtwerte statt Werkstatt, Konto, Verbote, Inhalte, Verfügbarkeit, Haftung soweit gesetzlich zulässig, Änderungen, Schweizer Recht.

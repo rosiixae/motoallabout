@@ -1,10 +1,7 @@
-import { PlaceholderNote, PublicPage } from '@/components/PublicPage';
+import { LegalPage } from '@/components/PublicPage';
+import { impressum } from '@/content/legal/impressum';
 
-// Platzhalter. Inhalt kommt mit WS2 (Landing & Rechtliches).
+// Text in content/legal/impressum.ts, Angaben zur Anbieterin in content/legal/anbieter.ts.
 export default function ImpressumSeite() {
-  return (
-    <PublicPage title="Impressum">
-      <PlaceholderNote />
-    </PublicPage>
-  );
+  return <LegalPage doc={impressum} />;
 }

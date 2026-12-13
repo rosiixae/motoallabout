@@ -5,6 +5,8 @@ import { Platform, Pressable, Text, useWindowDimensions, View } from 'react-nati
 
 import { Icon, type IconName } from '@/components/Icon';
 import { Body, Card, H2, IconBadge, Screen, Small, styles as ui } from '@/components/ui';
+import { anbieter } from '@/content/legal/anbieter';
+import type { LegalBlock, LegalDoc } from '@/content/legal/types';
 import { legalLinks, SITE_DESCRIPTION, SITE_URL } from '@/content/public/landing';
 import { colors, useTheme } from '@/theme/theme';
 
@@ -183,5 +185,50 @@ export function PublicFooter() {
       </View>
       <Small>© {new Date().getFullYear()} MotoAllAbout</Small>
     </View>
+  );
+}
+
+/** Hinweis oben auf Rechtsseiten, solange die Texte ein Entwurf sind. */
+export function DraftNote({ text }: { text: string }) {
+  return (
+    <View style={{ flexDirection: 'row', gap: 8, backgroundColor: colors.warningSoft, borderRadius: 12, padding: 12 }}>
+      <Icon name="warnung" size={18} color={colors.warning} />
+      <Body style={{ flex: 1 }}>{text}</Body>
+    </View>
+  );
+}
+
+function LegalBlockView({ block }: { block: LegalBlock }) {
+  if (typeof block === 'string') return <Body>{block}</Body>;
+  return (
+    <View style={{ gap: 6 }}>
+      {block.list.map((item) => (
+        <View key={item} style={{ flexDirection: 'row', gap: 8 }}>
+          <Body muted>•</Body>
+          <Body style={{ flex: 1 }}>{item}</Body>
+        </View>
+      ))}
+    </View>
+  );
+}
+
+/** Ganze Rechtsseite aus einem Text in content/legal. */
+export function LegalPage({ doc }: { doc: LegalDoc }) {
+  return (
+    <PublicPage title={doc.title} description={doc.description}>
+      {!anbieter.complete ? (
+        <DraftNote text="Entwurf: Angaben zur Anbieterin folgen, der Text wird vor dem Start noch geprüft." />
+      ) : null}
+      {doc.intro?.map((b, i) => <LegalBlockView key={i} block={b} />)}
+      {doc.sections.map((s) => (
+        <View key={s.heading} style={{ gap: 10 }}>
+          <H2>{s.heading}</H2>
+          {s.blocks.map((b, i) => (
+            <LegalBlockView key={i} block={b} />
+          ))}
+        </View>
+      ))}
+      <Small>Stand: {doc.updated}</Small>
+    </PublicPage>
   );
 }

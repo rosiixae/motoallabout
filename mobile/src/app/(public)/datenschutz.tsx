@@ -1,10 +1,7 @@
-import { PlaceholderNote, PublicPage } from '@/components/PublicPage';
+import { LegalPage } from '@/components/PublicPage';
+import { datenschutz } from '@/content/legal/datenschutz';
 
-// Platzhalter. Inhalt kommt mit WS2 (Landing & Rechtliches).
+// Text in content/legal/datenschutz.ts, Angaben zur Anbieterin in content/legal/anbieter.ts.
 export default function DatenschutzSeite() {
-  return (
-    <PublicPage title="Datenschutz">
-      <PlaceholderNote />
-    </PublicPage>
-  );
+  return <LegalPage doc={datenschutz} />;
 }

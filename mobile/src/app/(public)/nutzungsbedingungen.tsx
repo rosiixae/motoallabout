@@ -1,10 +1,7 @@
-import { PlaceholderNote, PublicPage } from '@/components/PublicPage';
+import { LegalPage } from '@/components/PublicPage';
+import { nutzungsbedingungen } from '@/content/legal/nutzungsbedingungen';
 
-// Platzhalter. Inhalt kommt mit WS2 (Landing & Rechtliches).
+// Text in content/legal/nutzungsbedingungen.ts, Angaben zur Anbieterin in content/legal/anbieter.ts.
 export default function NutzungsbedingungenSeite() {
-  return (
-    <PublicPage title="Nutzungsbedingungen">
-      <PlaceholderNote />
-    </PublicPage>
-  );
+  return <LegalPage doc={nutzungsbedingungen} />;
 }
