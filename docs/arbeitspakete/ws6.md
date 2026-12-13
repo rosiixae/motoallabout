@@ -18,7 +18,7 @@ Was es macht:
 Technik:
 - Inhalte: `mobile/src/content/saison.ts` (Schlüssel `key` nie ändern, sie sind in der Datenbank gespeichert).
 - Logik und Tests: `mobile/src/lib/saison.ts`, `mobile/src/lib/saison.test.ts`.
-- Datenbank: Migration `20261213200070_070_saison_checkliste.sql`, Tabelle `seasonal_checklist_checks` mit Row Level Security (nur eigene Motorräder über `private.owns_motorcycle`). Zugriffe in `mobile/src/lib/saisonData.ts`.
+- Datenbank: Migration `20261213233070_070_saison_checkliste.sql`, Tabelle `seasonal_checklist_checks` mit Row Level Security (nur eigene Motorräder über `private.owns_motorcycle`). Zugriffe in `mobile/src/lib/saisonData.ts`.
 
 Quellen der Inhalte (Stand 13.12.2026):
 
