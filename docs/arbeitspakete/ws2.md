@@ -30,7 +30,7 @@ Stand: 13.12.2026
 
 ## 2.4 Kontaktformular (Migration 020)
 - Seite `/kontakt` (`app/(public)/kontakt.tsx`): Name (freiwillig), E-Mail (eingeloggt vorausgefüllt), Nachricht. Logik und Prüfung in `mobile/src/lib/contact.ts` mit Tests `contact.test.ts`.
-- Tabelle `contact_messages` (`supabase/migrations/20261213220020_020_contact_messages.sql`):
+- Tabelle `contact_messages` (`supabase/migrations/20261213235020_020_contact_messages.sql`):
   - Schreiben: alle (anon und eingeloggt), aber nur die Spalten `name`, `email`, `message`. `user_id` (eingeloggt automatisch), `status`, `created_at` setzt der Trigger.
   - Lesen, Status ändern (`status`, `handled_at`), Löschen: nur Admins (`is_admin()`). Für das Postfach in WS4.6.
   - Spam-Schutz in der Datenbank: höchstens 3 Nachrichten pro E-Mail und Stunde, 30 insgesamt in 10 Minuten (Fehler `too many messages`, Hint `rate_limit_email`/`rate_limit_global`). In der App zusätzlich Honigtopf-Feld und Mindestzeit 3 s; Bots sehen «Danke», es wird nichts gesendet.
