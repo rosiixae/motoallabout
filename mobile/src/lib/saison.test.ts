@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { checklistProgress, itemsFor, seasonYear, suggestedSeason } from './saison';
+import { checklistProgress, itemsFor, seasonStart, seasonYear, suggestedSeason } from './saison';
 
 test('Saison-Vorschlag nach Monat', () => {
   assert.equal(suggestedSeason(new Date(2026, 9, 10)), 'winter'); // Oktober
@@ -21,7 +21,22 @@ test('Saison-Jahr: Einwintern zählt zum Herbst, Auswintern zum Frühling', () =
 test('Kette nur bei Kettenantrieb', () => {
   assert.ok(itemsFor('winter', 'chain').some((i) => i.key === 'chain'));
   assert.ok(!itemsFor('winter', 'shaft').some((i) => i.key === 'chain'));
-  assert.ok(!itemsFor('spring', null).some((i) => i.key === 'chain'));
+});
+
+test('Unbekannter Antrieb: Kettenpunkt freiwillig mit Hinweis', () => {
+  for (const s of ['winter', 'spring'] as const) {
+    const chain = itemsFor(s, null).find((i) => i.key === 'chain');
+    assert.ok(chain);
+    assert.equal(chain.optional, true);
+    assert.ok(chain.hint?.startsWith('Nur bei Kettenantrieb.'));
+  }
+  // Pflichtpunkt bei bekanntem Kettenantrieb
+  assert.equal(itemsFor('winter', 'chain').find((i) => i.key === 'chain')?.optional, undefined);
+});
+
+test('Saisonbeginn für «schon eingetragen»', () => {
+  assert.equal(seasonStart('winter', 2026), '2026-08-01');
+  assert.equal(seasonStart('spring', 2027), '2027-01-01');
 });
 
 test('Fortschritt zählt nur Pflichtpunkte', () => {

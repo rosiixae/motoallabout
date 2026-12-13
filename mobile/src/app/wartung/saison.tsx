@@ -1,16 +1,19 @@
-import { useLocalSearchParams, useRouter } from 'expo-router';
-import { useState } from 'react';
+import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
+import { useCallback, useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 
 import { Icon } from '@/components/Icon';
 import { Body, Button, Card, Chip, ErrorBox, Loading, ProgressBar, Screen, Small } from '@/components/ui';
 import { seasonChecklists, type Season } from '@/content/saison';
-import { motorcycleDrive, motorcycleTitle } from '@/lib/data';
+import { getMaintenanceEvents, lastDoneByTask, motorcycleDrive, motorcycleTitle } from '@/lib/data';
+import { formatDate } from '@/lib/format';
 import { useGarage } from '@/lib/garage';
-import { friendlyError, useFocusData } from '@/lib/hooks';
-import { checklistProgress, itemsFor, seasonLabel, seasonYear, suggestedSeason } from '@/lib/saison';
+import { friendlyError } from '@/lib/hooks';
+import { checklistProgress, itemsFor, seasonLabel, seasonStart, seasonYear, suggestedSeason } from '@/lib/saison';
 import { getSeasonChecks, setSeasonCheck } from '@/lib/saisonData';
 import { colors, useTheme } from '@/theme/theme';
+
+type Loaded = { checked: Set<string>; doneOn: string | null };
 
 export default function SaisonCheckliste() {
   const router = useRouter();
@@ -21,39 +24,74 @@ export default function SaisonCheckliste() {
     params.art === 'winter' || params.art === 'spring' ? params.art : suggestedSeason(new Date()),
   );
   const year = seasonYear(season, new Date());
-  const [saveError, setSaveError] = useState<string | null>(null);
+  const motorcycleId = current?.id ?? null;
+  // Abgehakte Punkte pro Motorrad, Saison und Jahr getrennt. So kann beim
+  // Umschalten nie ein Haken der anderen Liste angezeigt oder gespeichert werden.
+  const storeKey = `${motorcycleId}:${season}:${year}`;
+  const [store, setStore] = useState<Record<string, Loaded>>({});
+  const [error, setError] = useState<string | null>(null);
 
-  const { data, error, loading, setData } = useFocusData(async () => {
-    if (!current) return null;
-    return new Set(await getSeasonChecks(current.id, season, year));
-  }, [current?.id, season, year]);
+  useFocusEffect(
+    useCallback(() => {
+      if (!motorcycleId) return;
+      let active = true;
+      setError(null);
+      const taskCode = seasonChecklists[season].taskCode;
+      Promise.all([getSeasonChecks(motorcycleId, season, year), getMaintenanceEvents(motorcycleId)])
+        .then(([keys, events]) => {
+          if (!active) return;
+          const last = lastDoneByTask(events)[taskCode] ?? null;
+          const doneOn = last && last >= seasonStart(season, year) ? last : null;
+          setStore((s) => ({ ...s, [storeKey]: { checked: new Set(keys), doneOn } }));
+        })
+        .catch((e) => {
+          if (active) setError(friendlyError(String(e)));
+        });
+      return () => {
+        active = false;
+      };
+    }, [motorcycleId, season, year, storeKey]),
+  );
 
-  if (!current) {
+  if (!current || !motorcycleId) {
     return (
       <Screen title="Saison-Checkliste" onBack={() => router.back()}>
-        <Body muted>Leg zuerst ein Motorrad an.</Body>
+        <Card>
+          <Body muted>Leg zuerst ein Motorrad an.</Body>
+          <Button label="Motorrad hinzufügen" icon="plus" onPress={() => router.push('/fahrzeug/neu')} />
+        </Card>
       </Screen>
     );
   }
 
   const list = seasonChecklists[season];
   const items = itemsFor(season, motorcycleDrive(current));
-  const checked = data ?? new Set<string>();
+  const loaded = store[storeKey];
+  const checked = loaded?.checked ?? new Set<string>();
   const progress = checklistProgress(items, checked);
-  const motorcycleId = current.id;
 
-  async function toggle(key: string) {
-    setSaveError(null);
-    const next = new Set(checked);
-    const isOn = !next.has(key);
-    if (isOn) next.add(key);
-    else next.delete(key);
-    setData(next); // sofort anzeigen, dann speichern
+  function update(key: string, itemKey: string, on: boolean) {
+    setStore((s) => {
+      const entry = s[key];
+      if (!entry) return s;
+      const next = new Set(entry.checked);
+      if (on) next.add(itemKey);
+      else next.delete(itemKey);
+      return { ...s, [key]: { ...entry, checked: next } };
+    });
+  }
+
+  async function toggle(itemKey: string) {
+    if (!loaded || !motorcycleId) return;
+    const key = storeKey;
+    const on = !loaded.checked.has(itemKey);
+    setError(null);
+    update(key, itemKey, on); // sofort anzeigen, dann speichern
     try {
-      await setSeasonCheck(motorcycleId, season, year, key, isOn);
+      await setSeasonCheck(motorcycleId, season, year, itemKey, on);
     } catch (e) {
-      setData(checked);
-      setSaveError(friendlyError(String(e)));
+      update(key, itemKey, !on); // nur diesen Punkt zurücksetzen
+      setError(friendlyError(String(e)));
     }
   }
 
@@ -79,16 +117,15 @@ export default function SaisonCheckliste() {
       </Card>
 
       {error ? <ErrorBox message={error} /> : null}
-      {saveError ? <ErrorBox message={saveError} /> : null}
-      {loading && !data ? <Loading /> : null}
+      {!loaded && !error ? <Loading /> : null}
 
-      {data ? (
+      {loaded ? (
         <Card style={{ padding: 0, gap: 0 }}>
           {items.map((item, index) => {
             const on = checked.has(item.key);
             return (
               <Pressable
-                key={item.key}
+                key={`${season}-${item.key}`}
                 onPress={() => void toggle(item.key)}
                 accessibilityRole="checkbox"
                 accessibilityState={{ checked: on }}
@@ -135,7 +172,13 @@ export default function SaisonCheckliste() {
         </Card>
       ) : null}
 
-      {progress.complete ? (
+      {loaded?.doneOn ? (
+        <Card style={{ backgroundColor: colors.successSoft, borderColor: colors.successSoft }}>
+          <Body style={{ fontWeight: '600' }}>
+            {list.title} ist für diese Saison bereits eingetragen (am {formatDate(loaded.doneOn)}).
+          </Body>
+        </Card>
+      ) : loaded && progress.complete ? (
         <Card style={{ backgroundColor: colors.successSoft, borderColor: colors.successSoft }}>
           <Body style={{ fontWeight: '600' }}>Alles erledigt. Trag es als Wartung ein, dann weiss die App, dass {list.title} für dieses Jahr gemacht ist.</Body>
           <Button

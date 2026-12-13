@@ -33,4 +33,5 @@ create policy "own seasonal checks" on public.seasonal_checklist_checks
   for all using (private.owns_motorcycle(motorcycle_id))
   with check (private.owns_motorcycle(motorcycle_id));
 
+revoke all on public.seasonal_checklist_checks from anon, authenticated;
 grant select, insert, update, delete on public.seasonal_checklist_checks to authenticated;

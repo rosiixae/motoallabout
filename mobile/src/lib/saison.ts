@@ -20,9 +20,25 @@ export function seasonYear(season: Season, today: Date): number {
   return m >= 7 ? y + 1 : y;
 }
 
-/** Punkte, die für dieses Motorrad gelten (z. B. Kette nur bei Kettenantrieb). */
+const driveNames: Record<string, string> = { chain: 'Kettenantrieb', shaft: 'Kardan', belt: 'Zahnriemen', cvt: 'Variomatik' };
+
+/**
+ * Punkte, die für dieses Motorrad gelten (z. B. Kette nur bei Kettenantrieb).
+ * Ist der Antrieb unbekannt, bleiben solche Punkte sichtbar, aber freiwillig
+ * und mit Hinweis «Nur bei …».
+ */
 export function itemsFor(season: Season, drive: string | null): ChecklistItem[] {
-  return seasonChecklists[season].items.filter((i) => !i.drives || (drive != null && i.drives.includes(drive)));
+  return seasonChecklists[season].items.flatMap((i) => {
+    if (!i.drives) return [i];
+    if (drive != null) return i.drives.includes(drive) ? [i] : [];
+    const only = `Nur bei ${i.drives.map((d) => driveNames[d] ?? d).join(' oder ')}.`;
+    return [{ ...i, optional: true, hint: i.hint ? `${only} ${i.hint}` : only }];
+  });
+}
+
+/** Ab wann zählt eine eingetragene Saison-Wartung zu dieser Saison? (ISO-Datum) */
+export function seasonStart(season: Season, year: number): string {
+  return season === 'winter' ? `${year}-08-01` : `${year}-01-01`;
 }
 
 /** Fortschritt: wie viele Pflichtpunkte sind abgehakt? Optionale Punkte zählen nicht mit. */
