@@ -26,7 +26,7 @@ export const datenschutz: LegalDoc = {
       blocks: [
         {
           list: [
-            'Konto: E-Mail-Adresse und Passwort (das Passwort nur verschlüsselt, wir können es nicht lesen), Datum der Registrierung und der letzten Anmeldung.',
+            'Konto: E-Mail-Adresse und Passwort (das Passwort nur verschlüsselt, wir können es nicht lesen), Datum der Registrierung und der letzten Anmeldung, Zeitpunkt und Version deiner Zustimmung zu Nutzungsbedingungen und Datenschutz.',
             'Profil: Name, falls du einen angibst, Land, Masseinheit und auf Wunsch seit wann du fährst.',
             'Motorräder: Marke, Modell, Jahrgang, Übername, Farbe, Kaufdatum, Kilometerstände.',
             'Wartung und Termine: erledigte Arbeiten mit Datum und Kilometerstand, Notizen, Kalendertermine.',
