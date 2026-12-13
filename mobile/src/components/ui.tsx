@@ -259,6 +259,28 @@ export function ErrorBox({ message }: { message: string }) {
 }
 
 // ---------------------------------------------------------------------
+// Ankreuzfeld mit Text (z. B. Zustimmung). Der Text darf Links enthalten.
+// ---------------------------------------------------------------------
+export function Checkbox({ checked, onChange, label, children }: { checked: boolean; onChange: (v: boolean) => void; label: string; children: ReactNode }) {
+  const { accent } = useTheme();
+  return (
+    <View style={styles.checkRow}>
+      <Pressable
+        onPress={() => onChange(!checked)}
+        accessibilityRole="checkbox"
+        accessibilityState={{ checked }}
+        accessibilityLabel={label}
+        hitSlop={10}
+        style={[styles.checkBox, checked && { backgroundColor: accent.accent, borderColor: accent.accent }]}
+      >
+        {checked ? <Icon name="check" size={16} color={colors.white} strokeWidth={3} /> : null}
+      </Pressable>
+      <View style={{ flex: 1 }}>{children}</View>
+    </View>
+  );
+}
+
+// ---------------------------------------------------------------------
 // Seitenbreite für Bereiche mit voller Breite im Browser (Landing, Admin)
 // ---------------------------------------------------------------------
 /** Grösste Inhaltsbreite auf breiten Bildschirmen. */
@@ -314,6 +336,18 @@ export const styles = StyleSheet.create({
   badge: { alignItems: 'center', justifyContent: 'center' },
   chip: { minHeight: 44, borderRadius: 22, paddingHorizontal: 14, alignItems: 'center', justifyContent: 'center' },
   chipText: { fontSize: 14, fontWeight: '600' },
+  checkRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 12 },
+  checkBox: {
+    width: 24,
+    height: 24,
+    marginTop: 1,
+    borderRadius: 6,
+    borderWidth: 1.5,
+    borderColor: colors.inputBorder,
+    backgroundColor: colors.white,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   errorBox: {
     flexDirection: 'row',
     gap: 8,
