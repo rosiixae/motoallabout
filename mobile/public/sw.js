@@ -52,3 +52,43 @@ self.addEventListener('fetch', (event) => {
     );
   }
 });
+
+// ---------------------------------------------------------------------
+// Erinnerungen per Web-Push (WS5). Der Server schickt {title, body, url, tag}.
+// ---------------------------------------------------------------------
+function safePath(url) {
+  // nur Pfade innerhalb der App öffnen
+  return typeof url === 'string' && url.startsWith('/') && !url.startsWith('//') ? url : '/home';
+}
+
+self.addEventListener('push', (event) => {
+  let data = {};
+  try {
+    data = event.data ? event.data.json() : {};
+  } catch {
+    data = { body: event.data ? event.data.text() : '' };
+  }
+  event.waitUntil(
+    self.registration.showNotification(data.title || 'MotoAllAbout', {
+      body: data.body || '',
+      icon: '/icons/icon-192.png',
+      badge: '/icons/icon-192.png',
+      tag: data.tag || undefined,
+      data: { url: safePath(data.url) },
+    }),
+  );
+});
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  const target = new URL(safePath(event.notification.data && event.notification.data.url), self.location.origin).href;
+  event.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((list) => {
+      const open = list.find((c) => c.url.startsWith(self.location.origin));
+      if (open) {
+        return open.focus().then((c) => (c && 'navigate' in c ? c.navigate(target).catch(() => c) : c));
+      }
+      return self.clients.openWindow(target);
+    }),
+  );
+});

@@ -28,7 +28,7 @@ Sonst führt der Link in der Bestätigungs-E-Mail ins Leere.
 
 ## Was im Web anders ist
 
-- **Keine Mitteilungen** (Erinnerungen). Die Einstellungen werden gespeichert und gelten in der Handy-App. Web-Mitteilungen kann man später nachrüsten.
+- **Mitteilungen** (Erinnerungen) muss man im Browser einmal einschalten: Profil → Erinnerungen. Auf dem iPhone geht das nur in der installierten Webapp (ab iOS 16.4). Details: `docs/arbeitspakete/ws5.md`.
 - **Passwort vergessen:** Der Link im Mail meldet dich an und öffnet «Persönliche Angaben». Dort ein neues Passwort setzen.
 - Das Symbol (oranges «M») ist ein Platzhalter bis zum richtigen App-Icon (Phase 11).
 

@@ -167,4 +167,9 @@ export type NotificationPreferences = {
   seasonal_reminders: boolean;
   remind_km_before: number;
   remind_days_before: number;
+  /** Web: wöchentliche km-Erinnerung (WS5, Migration 060) */
+  km_weekly_reminder: boolean;
+  /** Wochen-Zusammenfassung per E-Mail (WS5, Migration 060) */
+  email_digest: boolean;
+  timezone: string;
 };

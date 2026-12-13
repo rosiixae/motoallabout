@@ -63,6 +63,7 @@ export default function Home() {
         seasonal: prefs?.seasonal_reminders ?? true,
         daysBefore: prefs?.remind_days_before ?? 14,
         bikeName: motorcycleTitle(current).full,
+        bikeId: current.id,
       });
     })();
   }, [maintenance.data, current]);
