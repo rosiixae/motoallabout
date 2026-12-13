@@ -37,7 +37,7 @@ export default function NewPassword() {
           <H2>Alles klar</H2>
           <Body>Dein neues Passwort ist gespeichert. Ab jetzt meldest du dich damit an, auch in der Handy-App.</Body>
         </Card>
-        <Button label="Weiter zur App" onPress={() => router.replace('/home')} />
+        <Button label="Weiter zur App" onPress={() => router.replace('/onboarding')} />
       </Screen>
     );
   }

@@ -33,7 +33,7 @@ export default function EmailConfirmed() {
         </Body>
       </Card>
       {session ? (
-        <Button label="Los geht's" onPress={() => router.replace('/home')} />
+        <Button label="Los geht's" onPress={() => router.replace('/onboarding')} />
       ) : (
         <Button label="Zur Anmeldung" onPress={() => router.replace('/login')} />
       )}

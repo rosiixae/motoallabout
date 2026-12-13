@@ -13,6 +13,8 @@ export default function AuthLayout() {
   const page = segments[segments.length - 1] ?? '';
   if (loading) return <Loading />;
   const stay = OPEN_WITH_SESSION.includes(page) || (recovery && page === 'passwort');
-  if (session && !stay) return <Redirect href="/home" />;
+  // Nach dem Anmelden über die Einführung: sie prüft Zustimmung und Onboarding
+  // und leitet sonst direkt zu Home weiter.
+  if (session && !stay) return <Redirect href="/onboarding" />;
   return <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.background } }} />;
 }

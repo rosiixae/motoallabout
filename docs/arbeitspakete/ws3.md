@@ -24,6 +24,16 @@ Stand: 13.12.2026 · Ordner: `src/app/(auth)/**`, `src/app/onboarding/**`, `src/
 ### E-Mail-Vorlagen
 - Deutsch, in `supabase/templates/`. Einspielen von Hand im Dashboard: Anleitung in `supabase/templates/README.md`.
 
+## Paket B: Onboarding nach der ersten Anmeldung (3.4)
+
+- Route `/onboarding` (`src/app/onboarding/`), nur mit Login. Sie ist die **Sammelstelle nach jedem Anmelden**: Das Layout `(auth)` leitet nach dem Login dorthin, ebenso «Los geht's» auf `/bestaetigt` und «Weiter» auf `/passwort-neu`.
+  - Zustimmung fehlt oder `terms_version` ≠ `TERMS_VERSION` → zuerst «Kurz zustimmen» (nicht überspringbar, speichert über `rpc('accept_terms')`).
+  - `onboarding_completed_at` leer → Einführung: Name → erstes Motorrad (öffnet `/fahrzeug/neu`, kommt zurück) → km-Stand → Erinnerungen ein/aus.
+  - Sonst sofort weiter zu `/home`.
+- Jeder Schritt hat «Später», oben rechts «Überspringen» für alles. Fertig oder übersprungen setzt `onboarding_completed_at` und zählt das Ereignis `onboarding_completed` (`skipped`, `steps_done`).
+- Ohne Motorrad wird der km-Schritt ausgelassen. Im Browser gibt es nur die Schalter Wartung und Saison (keine Mitteilungen im Web, wie in Profil → Erinnerungen).
+- Grenze: Wer schon eingeloggt ist und die App nur wieder öffnet, geht nicht über `/onboarding` (StartGate/WS1 leitet direkt zu Home). Eine neue Fassung der Texte wird also beim nächsten Anmelden abgefragt, nicht sofort. Soll sie sofort kommen, braucht es eine kleine Prüfung in `StartGate` bzw. `(tabs)/_layout.tsx` (WS1).
+
 ## Hinweis für WS2 (Landing & Rechtliches)
 - Wenn die Texte für `/nutzungsbedingungen` und `/datenschutz` live gehen, im selben PR `TERMS_VERSION` in `mobile/src/lib/auth.tsx` erhöhen (siehe oben). Sonst bleiben alle bei der vorläufigen Zustimmung.
 - Die Datenschutzerklärung soll nennen: gespeichert werden Zeitpunkt und Fassung der Zustimmung (`profiles.terms_accepted_at`, `terms_version`).
@@ -34,7 +44,6 @@ Stand: 13.12.2026 · Ordner: `src/app/(auth)/**`, `src/app/onboarding/**`, `src/
 3. Authentication → Passwords: «Leaked Password Protection» einschalten (Fehlermeldung dafür ist in der App schon auf Deutsch).
 
 ## Offen / nächste Pakete
-- B (3.4): Onboarding nach erster Anmeldung (Name → Motorrad → km-Stand → Erinnerungen). Beim Anmelden wird die Zustimmung neu abgefragt, wenn sie **fehlt oder veraltet** ist (`terms_version` ≠ `TERMS_VERSION`).
 - Später: eigenes Ziel für den Link «E-Mail-Adresse ändern» (heute führt er auf die Startseite).
 - C (3.7): Daten-Export für Nutzer (JSON/CSV).
 - 3.3 Absender/SMTP: mit WS7 (eigene Domain, Mail-Dienst).

@@ -10,6 +10,11 @@ export type Profile = {
   country_code: string;
   distance_unit: 'km' | 'mi';
   riding_since: string | null;
+  /** Zustimmung zu Nutzungsbedingungen/Datenschutz (Migration 030). Nur über Registrierung oder rpc accept_terms. */
+  terms_accepted_at?: string | null;
+  terms_version?: string | null;
+  /** Einführung nach der ersten Anmeldung erledigt oder übersprungen (Migration 030). */
+  onboarding_completed_at?: string | null;
 };
 
 export type Manufacturer = { id: string; name: string; slug: string };
