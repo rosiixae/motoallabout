@@ -64,7 +64,7 @@ export function buildServiceheftHtml(input: ServiceheftInput): string {
     ['Einträge', String(events.length)],
   ];
 
-  const head = ['Datum', 'km', 'Arbeiten', 'Durch', ...(input.showCosts ? ['Kosten'] : []), ...(input.showNotes ? ['Notizen'] : [])];
+  const head = ['Datum', 'km', 'Arbeiten', 'Gemacht von', ...(input.showCosts ? ['Kosten'] : []), ...(input.showNotes ? ['Notizen'] : [])];
 
   const rows = events
     .map((ev) => {
@@ -77,7 +77,9 @@ export function buildServiceheftHtml(input: ServiceheftInput): string {
         ...(input.showCosts ? [ev.total_cost != null ? money(ev.total_cost) : '–'] : []),
         ...(input.showNotes ? [ev.notes ?? ''] : []),
       ];
-      return `<tr>${cells.map((c) => `<td>${e(c)}</td>`).join('')}</tr>`;
+      // Datum, km und Kosten nicht umbrechen
+      const nowrap = new Set([0, 1, ...(input.showCosts ? [4] : [])]);
+      return `<tr>${cells.map((c, i) => `<td${nowrap.has(i) ? ' class="nowrap"' : ''}>${e(c)}</td>`).join('')}</tr>`;
     })
     .join('\n');
 
@@ -105,6 +107,7 @@ export function buildServiceheftHtml(input: ServiceheftInput): string {
   table.log th, table.log td { text-align: left; vertical-align: top; padding: 2mm; border-bottom: 1px solid #DDE0DC; }
   table.log th { font-size: 9.5pt; color: #3A3F45; border-bottom: 1.5px solid #16191D; }
   table.log tr { page-break-inside: avoid; }
+  td.nowrap { white-space: nowrap; }
   .total { text-align: right; font-weight: 600; margin-top: 3mm; }
   .empty { color: #5B6168; }
   .note { margin-top: 8mm; font-size: 9pt; color: #5B6168; }

@@ -108,7 +108,7 @@ export default function Serviceheft() {
           <Card style={{ gap: 8 }}>
             <H2>Was soll drinstehen?</H2>
             <Toggle label="Kosten" hint="Für einen Verkauf eher weglassen." value={showCosts} onChange={setShowCosts} />
-            <Toggle label="Notizen" hint="Zum Beispiel welches Öl verwendet wurde." value={showNotes} onChange={setShowNotes} />
+            <Toggle label="Notizen" hint="Erscheinen genau so, wie du sie eingetragen hast. Vorher kurz durchlesen." value={showNotes} onChange={setShowNotes} />
           </Card>
 
           {error ? <ErrorBox message={error} /> : null}
