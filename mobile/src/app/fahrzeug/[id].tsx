@@ -1,12 +1,13 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
-import { Alert } from 'react-native';
+
 
 import { MotorcycleForm, type MotorcycleFormResult } from '@/components/MotorcycleForm';
 import { Button, ErrorBox, Loading, Screen } from '@/components/ui';
 import { addOdometerReading, deleteMotorcycle, getCurrentKm, getMotorcycle, updateMotorcycle } from '@/lib/data';
 import { useGarage } from '@/lib/garage';
 import { useFocusData } from '@/lib/hooks';
+import { Alert } from '@/lib/alert';
 
 export default function EditMotorcycle() {
   const { id } = useLocalSearchParams<{ id: string }>();

@@ -14,6 +14,7 @@ Stand: 03.12.2026
 | 8 | Erinnerungen auf dem Handy (Wartung, Saison, Termine, km-Stand), Einstellungen | ✅ fertig |
 | 9 | Modelldaten vervollständigen (Migrationen 007, 008): 53 geprüft, 23 prüfen, 3 offen (Beta RR 125, Aprilia SX 125 / RS 125 – kein offizielles Handbuch online); Quellen S0–S31; Händler-E-Mails vorbereitet (`haendler-mails.md` im Projekt) | ✅ 23.11.2026 |
 | 10 | Test mit Expo Go im Android-Emulator (Mac, Android Studio), Anleitung in `mobile/README.md`; iPhone erst mit Apple-Entwicklerkonto (App Store hat nur Expo Go SDK 54) | 🔄 Test läuft |
+| 10b | Webapp / PWA auf Vercel (Anleitung `mobile/WEB.md`), ohne Mitteilungen | 🔄 in Arbeit |
 | 11 | Veröffentlichung: Datenschutzerklärung, App-Icon, Fotos, Store-Konten, Testpersonen | ⏳ |
 
 ## Ordner

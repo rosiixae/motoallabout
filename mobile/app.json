@@ -21,6 +21,16 @@
           "color": "#C2410C"
         }
       ]
-    ]
+    ],
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./public/icons/favicon.png",
+      "name": "MotoAllAbout",
+      "shortName": "MotoAllAbout",
+      "lang": "de",
+      "themeColor": "#C2410C",
+      "backgroundColor": "#F3F4F1"
+    }
   }
 }

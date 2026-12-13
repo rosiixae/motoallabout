@@ -1,6 +1,6 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { Alert, Switch, Text, View } from 'react-native';
+import { Switch, Text, View } from 'react-native';
 
 import { Body, Button, Card, ErrorBox, Field, H2, IconBadge, Loading, ProgressBar, Screen, Small } from '@/components/ui';
 import { workshopWhy } from '@/content/workshop';
@@ -10,6 +10,7 @@ import { useGarage } from '@/lib/garage';
 import { parseInterval } from '@/lib/maintenance';
 import { useMaintenance } from '@/lib/useMaintenance';
 import { colors, useTheme } from '@/theme/theme';
+import { Alert } from '@/lib/alert';
 
 const sourceText = {
   own: 'Dein eigenes Intervall',

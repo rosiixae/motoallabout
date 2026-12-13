@@ -1,6 +1,6 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
-import { Alert, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 
 import { Icon } from '@/components/Icon';
 import { Body, Button, Card, H2, IconBadge, ProgressBar, Screen, Small } from '@/components/ui';
@@ -11,6 +11,7 @@ import { useGarage } from '@/lib/garage';
 import type { GuideKey } from '@/lib/maintenance';
 import { useMaintenance } from '@/lib/useMaintenance';
 import { colors, useTheme } from '@/theme/theme';
+import { Alert } from '@/lib/alert';
 
 export default function Anleitung() {
   const router = useRouter();

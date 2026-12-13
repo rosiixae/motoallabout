@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
-import { Alert, Pressable, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 
 import { Icon } from '@/components/Icon';
 import { MonthGrid } from '@/components/MonthGrid';
@@ -12,6 +12,7 @@ import { useFocusData } from '@/lib/hooks';
 import { openStatus } from '@/lib/navigation';
 import { useMaintenance } from '@/lib/useMaintenance';
 import { colors, useTheme } from '@/theme/theme';
+import { Alert } from '@/lib/alert';
 
 type Entry = {
   key: string;

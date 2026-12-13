@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { Alert } from 'react-native';
+
 
 import { Body, Button, Card, ErrorBox, Field, H2, Screen } from '@/components/ui';
 import { authErrorText, useAuth } from '@/lib/auth';
@@ -8,6 +8,7 @@ import { getProfile, updateProfile } from '@/lib/data';
 import { formatDate, parseSwissDate } from '@/lib/format';
 import { friendlyError } from '@/lib/hooks';
 import { supabase } from '@/lib/supabase';
+import { Alert } from '@/lib/alert';
 
 export default function Angaben() {
   const router = useRouter();
@@ -50,7 +51,8 @@ export default function Angaben() {
         'Gespeichert',
         changes.email ? 'Bitte bestätige die neue E-Mail-Adresse über den Link im Mail.' : undefined,
       );
-      router.back();
+      if (router.canGoBack()) router.back();
+      else router.replace('/profil');
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Speichern hat nicht geklappt.');
     } finally {
@@ -59,7 +61,7 @@ export default function Angaben() {
   }
 
   return (
-    <Screen title="Persönliche Angaben" onBack={() => router.back()}>
+    <Screen title="Persönliche Angaben" onBack={() => (router.canGoBack() ? router.back() : router.replace('/profil'))}>
       <Field label="Name" value={name} onChangeText={setName} autoComplete="name" />
       <Field
         label="Ich fahre Motorrad seit (freiwillig)"

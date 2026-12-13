@@ -9,11 +9,18 @@ export const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
     storage: AsyncStorage,
     autoRefreshToken: true,
     persistSession: true,
-    detectSessionInUrl: false,
+    // Im Browser: Login aus dem Link in der E-Mail übernehmen
+    detectSessionInUrl: Platform.OS === 'web',
   },
 });
 
 // Login nur auffrischen, solange die App im Vordergrund ist.
+/** Im Browser: Adresse, auf die Links in E-Mails zurückführen. Auf dem Handy: undefined (Supabase-Standard). */
+export function webRedirect(path = '/'): string | undefined {
+  if (Platform.OS !== 'web' || typeof window === 'undefined') return undefined;
+  return `${window.location.origin}${path}`;
+}
+
 if (Platform.OS !== 'web') {
   AppState.addEventListener('change', (state) => {
     if (state === 'active') {

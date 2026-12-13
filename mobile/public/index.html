@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>MotoAllAbout</title>
+    <meta name="description" content="Wartung, Termine und Tipps für dein Motorrad." />
+
+    <!-- PWA: App aufs Handy legen («Zum Home-Bildschirm») -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#C2410C" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="MotoAllAbout" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+
+    <!-- Empfohlene Grundstile von react-native-web -->
+    <style id="expo-reset">
+      html,
+      body {
+        height: 100%;
+        background-color: #F3F4F1;
+      }
+      body {
+        overflow: hidden;
+      }
+      #root {
+        display: flex;
+        height: 100%;
+        flex: 1;
+      }
+    </style>
+  </head>
+
+  <body>
+    <noscript>Bitte JavaScript einschalten, damit MotoAllAbout funktioniert.</noscript>
+    <div id="root"></div>
+    <script>
+      // Service Worker nur in der veröffentlichten Version (nicht beim Entwickeln)
+      if ('serviceWorker' in navigator && location.hostname !== 'localhost') {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('/sw.js');
+        });
+      }
+    </script>
+  </body>
+</html>
