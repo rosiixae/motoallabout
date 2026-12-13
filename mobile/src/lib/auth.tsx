@@ -6,9 +6,11 @@ import { supabase } from './supabase';
 
 /**
  * Fassung der Nutzungsbedingungen und Datenschutzerklärung, der man bei der
- * Registrierung zustimmt. Wird erhöht, wenn sich die Texte (WS2) wesentlich ändern.
+ * Registrierung zustimmt (max. 20 Zeichen). Heute vorläufig, weil die Texte noch fehlen.
+ * Erhöhen, sobald die echten Texte (WS2) live sind und bei jeder wesentlichen Änderung:
+ * Wer einer anderen Fassung zugestimmt hat, wird beim nächsten Anmelden neu gefragt.
  */
-export const TERMS_VERSION = '2026-12';
+export const TERMS_VERSION = '2026-12-vorlaeufig';
 
 /**
  * Adresse der Webapp. Links in E-Mails führen immer hierhin, auch wenn sie

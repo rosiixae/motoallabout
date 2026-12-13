@@ -90,11 +90,11 @@ export default function Register() {
         <Checkbox checked={terms} onChange={setTerms} label="Ich stimme den Nutzungsbedingungen und der Datenschutzerklärung zu">
           <Body>
             Ich stimme den{' '}
-            <Text style={{ color: accent.accent, fontWeight: '600' }} accessibilityRole="link" onPress={() => router.push('/nutzungsbedingungen')}>
+            <Text style={{ color: accent.accent, fontWeight: '600' }} accessibilityRole="link" onPress={(e) => { e.stopPropagation(); router.push('/nutzungsbedingungen'); }}>
               Nutzungsbedingungen
             </Text>{' '}
             und der{' '}
-            <Text style={{ color: accent.accent, fontWeight: '600' }} accessibilityRole="link" onPress={() => router.push('/datenschutz')}>
+            <Text style={{ color: accent.accent, fontWeight: '600' }} accessibilityRole="link" onPress={(e) => { e.stopPropagation(); router.push('/datenschutz'); }}>
               Datenschutzerklärung
             </Text>{' '}
             zu.

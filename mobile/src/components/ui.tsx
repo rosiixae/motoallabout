@@ -259,7 +259,8 @@ export function ErrorBox({ message }: { message: string }) {
 }
 
 // ---------------------------------------------------------------------
-// Ankreuzfeld mit Text (z. B. Zustimmung). Der Text darf Links enthalten.
+// Ankreuzfeld mit Text (z. B. Zustimmung). Antippen des Texts setzt das Häkchen auch.
+// Der Text darf Links enthalten; deren onPress muss e.stopPropagation() aufrufen.
 // ---------------------------------------------------------------------
 export function Checkbox({ checked, onChange, label, children }: { checked: boolean; onChange: (v: boolean) => void; label: string; children: ReactNode }) {
   const { accent } = useTheme();
@@ -275,7 +276,9 @@ export function Checkbox({ checked, onChange, label, children }: { checked: bool
       >
         {checked ? <Icon name="check" size={16} color={colors.white} strokeWidth={3} /> : null}
       </Pressable>
-      <View style={{ flex: 1 }}>{children}</View>
+      <Pressable style={{ flex: 1 }} onPress={() => onChange(!checked)} accessible={false}>
+        {children}
+      </Pressable>
     </View>
   );
 }
