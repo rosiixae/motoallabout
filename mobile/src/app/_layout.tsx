@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import { Platform, useWindowDimensions, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import { PwaBanner } from '@/components/PwaBanner';
 import { AuthProvider, useAuth } from '@/lib/auth';
 import { GarageProvider } from '@/lib/garage';
 import { useSessionTracking } from '@/lib/track';
@@ -61,6 +62,7 @@ export default function RootLayout() {
             <StatusBar style="dark" />
             <SessionTracking />
             <WebFrame>
+              <PwaBanner />
               <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.background } }} />
             </WebFrame>
           </GarageProvider>

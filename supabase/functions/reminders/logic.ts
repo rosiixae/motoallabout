@@ -176,3 +176,24 @@ export function safeEqual(a: string, b: string): boolean {
   for (let i = 0; i < Math.max(ea.length, eb.length); i++) diff |= (ea[i] ?? 0) ^ (eb[i] ?? 0);
   return diff === 0;
 }
+
+/**
+ * Nur an bekannte Push-Dienste senden (gleiche Regel wie Migration 062).
+ * Schützt davor, dass der Server Anfragen an beliebige Adressen schickt.
+ */
+export function isAllowedPushEndpoint(endpoint: string): boolean {
+  let url: URL;
+  try {
+    url = new URL(endpoint);
+  } catch {
+    return false;
+  }
+  if (url.protocol !== 'https:' || url.username || url.password || url.port) return false;
+  const host = url.hostname.toLowerCase();
+  return (
+    host === 'fcm.googleapis.com' ||
+    host === 'push.apple.com' || host.endsWith('.push.apple.com') ||
+    host === 'push.services.mozilla.com' || host.endsWith('.push.services.mozilla.com') ||
+    host === 'notify.windows.com' || host.endsWith('.notify.windows.com')
+  );
+}

@@ -1,6 +1,6 @@
 import { assert, assertEquals } from 'jsr:@std/assert@1';
 
-import { buildDigestEmail, digestDue, escapeHtml, localWeekdayHour, nextOccurrence, safeEqual, skipReason, type QueueRow, type Prefs } from './logic.ts';
+import { buildDigestEmail, digestDue, escapeHtml, isAllowedPushEndpoint, localWeekdayHour, nextOccurrence, safeEqual, skipReason, type QueueRow, type Prefs } from './logic.ts';
 
 const row = (over: Partial<QueueRow> = {}): QueueRow => ({
   id: '1', user_id: 'u', motorcycle_id: 'b', reminder_key: 'wartung:b:oil', kind: 'maintenance',
@@ -66,4 +66,17 @@ Deno.test('safeEqual', () => {
   assert(safeEqual('abc', 'abc'));
   assert(!safeEqual('abc', 'abd'));
   assert(!safeEqual('abc', 'abcd'));
+});
+
+Deno.test('isAllowedPushEndpoint', () => {
+  assert(isAllowedPushEndpoint('https://fcm.googleapis.com/fcm/send/abc'));
+  assert(isAllowedPushEndpoint('https://web.push.apple.com/QGx'));
+  assert(isAllowedPushEndpoint('https://updates.push.services.mozilla.com/wpush/v2/x'));
+  assert(isAllowedPushEndpoint('https://wns2-par02p.notify.windows.com/w/?token=x'));
+  assert(!isAllowedPushEndpoint('http://fcm.googleapis.com/x'));
+  assert(!isAllowedPushEndpoint('https://evil.example/fcm.googleapis.com/'));
+  assert(!isAllowedPushEndpoint('https://push.apple.com.evil.com/x'));
+  assert(!isAllowedPushEndpoint('https://fcm.googleapis.com@evil.com/x'));
+  assert(!isAllowedPushEndpoint('https://fcm.googleapis.com:8443/x'));
+  assert(!isAllowedPushEndpoint('kein link'));
 });
