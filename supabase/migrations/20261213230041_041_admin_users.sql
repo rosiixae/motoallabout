@@ -15,7 +15,8 @@
 --
 --  Jede Aktion landet im Protokoll admin_audit_log (wer, wann, was).
 --  Die E-Mail steht dort, damit eine Löschung nachvollziehbar bleibt;
---  das Protokoll lesen nur Admins.
+--  das Protokoll lesen nur Admins. Frist: Nach 12 Monaten wird die
+--  E-Mail geleert (täglicher Auftrag mit pg_cron, unten).
 -- =====================================================================
 
 create table public.admin_audit_log (
@@ -247,3 +248,25 @@ $$;
 
 revoke execute on function public.admin_delete_user(uuid) from public, anon;
 grant execute on function public.admin_delete_user(uuid) to authenticated;
+
+-- ---------------------------------------------------------------------
+-- Frist: E-Mail im Protokoll nach 12 Monaten leeren
+-- ---------------------------------------------------------------------
+create extension if not exists pg_cron with schema pg_catalog;
+
+create or replace function public.admin_audit_log_expire_emails()
+returns void
+language sql
+security definer
+set search_path = ''
+as $$
+  update public.admin_audit_log
+     set target_email = null
+   where target_email is not null
+     and created_at < now() - interval '12 months';
+$$;
+
+revoke execute on function public.admin_audit_log_expire_emails() from public, anon, authenticated;
+
+-- täglich um 03:15 UTC; bei erneutem Einspielen wird der Auftrag ersetzt
+select cron.schedule('admin-audit-log-expire-emails', '15 3 * * *', 'select public.admin_audit_log_expire_emails()');
