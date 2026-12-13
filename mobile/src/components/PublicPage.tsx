@@ -1,20 +1,56 @@
-import { router } from 'expo-router';
-import type { ReactNode } from 'react';
+import { Link, router } from 'expo-router';
+import Head from 'expo-router/head';
+import { useState, type ReactNode } from 'react';
+import { Pressable, Text, useWindowDimensions, View } from 'react-native';
 
-import { Body, Screen } from '@/components/ui';
+import { Icon, type IconName } from '@/components/Icon';
+import { Body, Card, H2, IconBadge, Screen, Small, styles as ui } from '@/components/ui';
+import { legalLinks, SITE_URL } from '@/content/public/landing';
+import { colors, useTheme } from '@/theme/theme';
+
+// Bausteine für die öffentlichen Seiten (Landing, Rechtliches, Kontakt).
+// Nur Farben aus theme.tsx und Stile aus ui.tsx, damit das Designkit
+// später an einer Stelle eingespielt werden kann.
 
 /** Lesbare Breite für Textseiten (Rechtliches, Kontakt). */
 export const TEXT_MAX_WIDTH = 760;
 
-/** Gerüst für öffentliche Unterseiten: Titel, Zurück zur Startseite, lesbare Breite. */
-export function PublicPage({ title, children }: { title: string; children: ReactNode }) {
+/** Ab dieser Fensterbreite stehen Karten nebeneinander. */
+const WIDE = 720;
+
+/** Seitentitel und Beschreibung für Browser-Tab und Suchmaschinen (nur Web). */
+export function PageHead({ title, description, path = '/' }: { title: string; description?: string; path?: string }) {
+  const full = title === 'MotoAllAbout' ? title : `${title} · MotoAllAbout`;
+  return (
+    <Head>
+      <title>{full}</title>
+      {description ? <meta name="description" content={description} /> : null}
+      <link rel="canonical" href={`${SITE_URL}${path}`} />
+    </Head>
+  );
+}
+
+/** Gerüst für öffentliche Unterseiten: Titel, Zurück zur Startseite, lesbare Breite, Fusszeile. */
+export function PublicPage({
+  title,
+  description,
+  path,
+  children,
+}: {
+  title: string;
+  description?: string;
+  path?: string;
+  children: ReactNode;
+}) {
   return (
     <Screen
       title={title}
       maxWidth={TEXT_MAX_WIDTH}
       onBack={() => (router.canGoBack() ? router.back() : router.replace('/'))}
     >
+      <PageHead title={title} description={description} path={path} />
       {children}
+      <PublicFooter />
     </Screen>
   );
 }
@@ -22,4 +58,129 @@ export function PublicPage({ title, children }: { title: string; children: React
 /** Hinweis, solange eine Seite nur ein Platzhalter ist. */
 export function PlaceholderNote() {
   return <Body muted>Der Inhalt folgt in Kürze.</Body>;
+}
+
+/** Abschnitt mit Überschrift. */
+export function Section({ title, intro, children }: { title: string; intro?: string; children: ReactNode }) {
+  return (
+    <View style={{ gap: 12, marginTop: 12 }}>
+      <H2>{title}</H2>
+      {intro ? <Body muted>{intro}</Body> : null}
+      {children}
+    </View>
+  );
+}
+
+/** Karten in einem Raster: schmal untereinander, breit in Spalten. */
+export function CardGrid({ children, columns = 3 }: { children: ReactNode[]; columns?: number }) {
+  const { width } = useWindowDimensions();
+  const cols = width >= WIDE ? columns : 1;
+  return (
+    <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
+      {children.map((child, i) => (
+        <View key={i} style={{ flexGrow: 1, flexBasis: cols === 1 ? '100%' : `${100 / cols - 2}%` }}>
+          {child}
+        </View>
+      ))}
+    </View>
+  );
+}
+
+export function FeatureCard({ icon, title, text }: { icon: IconName; title: string; text: string }) {
+  return (
+    <Card style={{ flex: 1 }}>
+      <IconBadge name={icon} size={40} />
+      <Text style={ui.rowLabel}>{title}</Text>
+      <Body muted>{text}</Body>
+    </Card>
+  );
+}
+
+/** Nummerierter Schritt (So funktioniert's, Installationsanleitung). */
+export function NumberedItem({ number, title, text }: { number: number; title?: string; text: string }) {
+  const { accent } = useTheme();
+  return (
+    <View style={{ flexDirection: 'row', gap: 12, alignItems: 'flex-start' }}>
+      <View
+        style={{
+          width: 30,
+          height: 30,
+          borderRadius: 15,
+          backgroundColor: accent.accentSoft,
+          alignItems: 'center',
+          justifyContent: 'center',
+        }}
+      >
+        <Text style={[ui.rowLabel, { color: accent.accentDark, fontSize: 14 }]}>{number}</Text>
+      </View>
+      <View style={{ flex: 1, gap: 2, paddingTop: 4 }}>
+        {title ? <Text style={ui.rowLabel}>{title}</Text> : null}
+        <Body muted>{text}</Body>
+      </View>
+    </View>
+  );
+}
+
+/** Aufklappbare Frage mit Antwort. */
+export function FaqItem({ question, answer, last }: { question: string; answer: string; last?: boolean }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <View style={!last ? ui.rowBorder : null}>
+      <Pressable
+        onPress={() => setOpen((o) => !o)}
+        accessibilityRole="button"
+        accessibilityState={{ expanded: open }}
+        style={[ui.row, { paddingHorizontal: 0 }]}
+      >
+        <Text style={[ui.rowLabel, { flex: 1 }]}>{question}</Text>
+        <View style={{ transform: [{ rotate: open ? '90deg' : '0deg' }] }}>
+          <Icon name="weiter" size={20} color={colors.muted} />
+        </View>
+      </Pressable>
+      {open ? <Body muted style={{ paddingBottom: 16 }}>{answer}</Body> : null}
+    </View>
+  );
+}
+
+/** Platzhalter für ein Bild. Wird mit dem Designkit durch echte Bilder ersetzt. */
+export function ImagePlaceholder({ label, height = 220 }: { label: string; height?: number }) {
+  return (
+    <View
+      accessibilityElementsHidden
+      importantForAccessibility="no-hide-descendants"
+      style={{
+        height,
+        borderRadius: 18,
+        borderWidth: 1,
+        borderStyle: 'dashed',
+        borderColor: colors.inputBorder,
+        backgroundColor: colors.track,
+        alignItems: 'center',
+        justifyContent: 'center',
+        padding: 16,
+      }}
+    >
+      <Icon name="motorrad" size={48} color={colors.muted} />
+      <Small>{label}</Small>
+    </View>
+  );
+}
+
+/** Fusszeile mit Links zum Rechtlichen. */
+export function PublicFooter() {
+  return (
+    <View style={{ gap: 10, marginTop: 24, paddingTop: 16, borderTopWidth: 1, borderTopColor: colors.border }}>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 16 }} accessibilityRole="navigation">
+        <Link href="/">
+          <Small>Startseite</Small>
+        </Link>
+        {legalLinks.map((l) => (
+          <Link key={l.href} href={l.href}>
+            <Small>{l.label}</Small>
+          </Link>
+        ))}
+      </View>
+      <Small>© {new Date().getFullYear()} MotoAllAbout</Small>
+    </View>
+  );
 }

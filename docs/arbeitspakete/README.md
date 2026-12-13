@@ -6,7 +6,7 @@ Jeder Workstream (WS) führt hier seine eigene Datei `<ws>.md` mit Stand, Entsch
 | WS | Thema | Datei |
 |---|---|---|
 | WS1 | Fundament (Admin-Rolle, Routing, Statistik-Ereignisse) | [ws1.md](ws1.md) |
-| WS2 | Landingpage & Rechtliches | ws2.md |
+| WS2 | Landingpage & Rechtliches | [ws2.md](ws2.md) |
 | WS3 | Konto, Login & Onboarding | ws3.md |
 | WS4 | Admin-Dashboard | ws4.md |
 | WS5 | PWA & Erinnerungen | ws5.md |
