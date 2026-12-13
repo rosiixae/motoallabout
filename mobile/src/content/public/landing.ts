@@ -5,6 +5,10 @@ import type { IconName } from '@/components/Icon';
 
 export const SITE_URL = 'https://motoallabout-mobile.vercel.app';
 
+/** Standard-Beschreibung (gleich wie in public/index.html). */
+export const SITE_DESCRIPTION =
+  'Wartung, Termine und Tipps für dein Motorrad an einem Ort. Fälligkeiten nach Datum und Kilometern, Kalender, Warnleuchten und Occasion-Ratgeber. Gratis starten.';
+
 export const hero = {
   title: 'MotoAllAbout',
   claim: 'Wartung, Termine und Tipps für dein Motorrad an einem Ort.',
@@ -80,7 +84,7 @@ export const install = {
 export const faq = [
   {
     q: 'Was kostet MotoAllAbout?',
-    a: 'Starten ist gratis. Die Grundfunktionen bleiben gratis. Später kann es zusätzliche Funktionen gegen Bezahlung geben, darüber informieren wir vorher.',
+    a: 'Starten ist gratis. Sollten später Funktionen etwas kosten, informieren wir dich rechtzeitig vorher.',
   },
   {
     q: 'Ist mein Motorrad dabei?',
@@ -96,7 +100,7 @@ export const faq = [
   },
   {
     q: 'Wo sind meine Daten gespeichert?',
-    a: 'Bei unserem Datenbank-Anbieter Supabase in einem Rechenzentrum in der EU (Irland). Wir verkaufen keine Daten und zeigen keine Werbung. Mehr dazu in der Datenschutzerklärung.',
+    a: 'Bei unserem Datenbank-Anbieter Supabase in einem Rechenzentrum in der EU (Irland). Mehr dazu in der Datenschutzerklärung.',
   },
   {
     q: 'Kann ich mein Konto löschen?',

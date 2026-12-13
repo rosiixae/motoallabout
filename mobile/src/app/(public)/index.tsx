@@ -1,11 +1,10 @@
 import { router } from 'expo-router';
-import { Text, useWindowDimensions, View } from 'react-native';
+import { Text, View } from 'react-native';
 
 import {
   CardGrid,
   FaqItem,
   FeatureCard,
-  ImagePlaceholder,
   NumberedItem,
   PageHead,
   PublicFooter,
@@ -18,24 +17,18 @@ import { faq, features, hero, install, steps } from '@/content/public/landing';
 // Landingpage im Browser (nicht eingeloggt). Die Weiterleitung
 // (Handy-App, eingeloggt) macht StartGate. Texte: content/public/landing.ts.
 
+// Bild im Kopf folgt mit dem Designkit (WS8), bis dahin nur Text.
 function Hero() {
-  const { width } = useWindowDimensions();
-  const wide = width >= 820;
   return (
-    <View style={{ flexDirection: wide ? 'row' : 'column', gap: 24, alignItems: wide ? 'center' : 'stretch' }}>
-      <View style={{ flex: wide ? 1 : undefined, gap: 14 }}>
-        <Text style={ui.title} accessibilityRole="header" aria-level={1}>
-          {hero.title}
-        </Text>
-        <Text style={ui.h2}>{hero.claim}</Text>
-        <Body muted>{hero.text}</Body>
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12, marginTop: 4 }}>
-          <Button label={hero.primary} onPress={() => router.push('/registrieren')} style={{ minWidth: 180 }} />
-          <Button label={hero.secondary} variant="secondary" onPress={() => router.push('/login')} style={{ minWidth: 140 }} />
-        </View>
-      </View>
-      <View style={{ flex: wide ? 1 : undefined }}>
-        <ImagePlaceholder label="Bild der App (folgt mit dem Design)" height={wide ? 320 : 200} />
+    <View style={{ gap: 14, maxWidth: 720 }}>
+      <Text style={ui.title} accessibilityRole="header">
+        {hero.title}
+      </Text>
+      <Text style={ui.h2}>{hero.claim}</Text>
+      <Body muted>{hero.text}</Body>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12, marginTop: 4 }}>
+        <Button label={hero.primary} onPress={() => router.push('/registrieren')} style={{ minWidth: 180 }} />
+        <Button label={hero.secondary} variant="secondary" onPress={() => router.push('/login')} style={{ minWidth: 140 }} />
       </View>
     </View>
   );
@@ -45,7 +38,7 @@ export default function Landing() {
   return (
     <StartGate>
       <Screen maxWidth={CONTENT_MAX_WIDTH}>
-        <PageHead title="MotoAllAbout" description={hero.claim} />
+        <PageHead title="MotoAllAbout" />
         <Hero />
 
         <Section title="Funktionen">

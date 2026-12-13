@@ -1,11 +1,11 @@
-import { Link, router } from 'expo-router';
+import { Link, router, usePathname } from 'expo-router';
 import Head from 'expo-router/head';
-import { useState, type ReactNode } from 'react';
-import { Pressable, Text, useWindowDimensions, View } from 'react-native';
+import { useEffect, useState, type ReactNode } from 'react';
+import { Platform, Pressable, Text, useWindowDimensions, View } from 'react-native';
 
 import { Icon, type IconName } from '@/components/Icon';
 import { Body, Card, H2, IconBadge, Screen, Small, styles as ui } from '@/components/ui';
-import { legalLinks, SITE_URL } from '@/content/public/landing';
+import { legalLinks, SITE_DESCRIPTION, SITE_URL } from '@/content/public/landing';
 import { colors, useTheme } from '@/theme/theme';
 
 // Bausteine für die öffentlichen Seiten (Landing, Rechtliches, Kontakt).
@@ -18,28 +18,53 @@ export const TEXT_MAX_WIDTH = 760;
 /** Ab dieser Fensterbreite stehen Karten nebeneinander. */
 const WIDE = 720;
 
-/** Seitentitel und Beschreibung für Browser-Tab und Suchmaschinen (nur Web). */
-export function PageHead({ title, description, path = '/' }: { title: string; description?: string; path?: string }) {
+/**
+ * Seitentitel, Beschreibung und Canonical-Link (nur Web).
+ * Beschreibung und Canonical ändern die bestehenden Tags aus public/index.html,
+ * statt neue anzuhängen, damit es sie nur einmal gibt. Der Pfad kommt aus der
+ * aktuellen Adresse, so zeigt jede Unterseite auf sich selbst.
+ */
+export function PageHead({ title, description }: { title: string; description?: string }) {
+  const pathname = usePathname();
   const full = title === 'MotoAllAbout' ? title : `${title} · MotoAllAbout`;
+  const desc = description ?? SITE_DESCRIPTION;
+  const url = `${SITE_URL}${pathname === '/' ? '/' : pathname}`;
+  useEffect(() => {
+    if (Platform.OS !== 'web' || typeof document === 'undefined') return;
+    upsert('meta[name="description"]', () => {
+      const m = document.createElement('meta');
+      m.setAttribute('name', 'description');
+      return m;
+    }).setAttribute('content', desc);
+    upsert('link[rel="canonical"]', () => {
+      const l = document.createElement('link');
+      l.setAttribute('rel', 'canonical');
+      return l;
+    }).setAttribute('href', url);
+  }, [desc, url]);
   return (
     <Head>
       <title>{full}</title>
-      {description ? <meta name="description" content={description} /> : null}
-      <link rel="canonical" href={`${SITE_URL}${path}`} />
     </Head>
   );
+}
+
+function upsert(selector: string, create: () => Element): Element {
+  const found = document.head.querySelector(selector);
+  if (found) return found;
+  const el = create();
+  document.head.appendChild(el);
+  return el;
 }
 
 /** Gerüst für öffentliche Unterseiten: Titel, Zurück zur Startseite, lesbare Breite, Fusszeile. */
 export function PublicPage({
   title,
   description,
-  path,
   children,
 }: {
   title: string;
   description?: string;
-  path?: string;
   children: ReactNode;
 }) {
   return (
@@ -48,7 +73,7 @@ export function PublicPage({
       maxWidth={TEXT_MAX_WIDTH}
       onBack={() => (router.canGoBack() ? router.back() : router.replace('/'))}
     >
-      <PageHead title={title} description={description} path={path} />
+      <PageHead title={title} description={description} />
       {children}
       <PublicFooter />
     </Screen>
@@ -138,30 +163,6 @@ export function FaqItem({ question, answer, last }: { question: string; answer: 
         </View>
       </Pressable>
       {open ? <Body muted style={{ paddingBottom: 16 }}>{answer}</Body> : null}
-    </View>
-  );
-}
-
-/** Platzhalter für ein Bild. Wird mit dem Designkit durch echte Bilder ersetzt. */
-export function ImagePlaceholder({ label, height = 220 }: { label: string; height?: number }) {
-  return (
-    <View
-      accessibilityElementsHidden
-      importantForAccessibility="no-hide-descendants"
-      style={{
-        height,
-        borderRadius: 18,
-        borderWidth: 1,
-        borderStyle: 'dashed',
-        borderColor: colors.inputBorder,
-        backgroundColor: colors.track,
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: 16,
-      }}
-    >
-      <Icon name="motorrad" size={48} color={colors.muted} />
-      <Small>{label}</Small>
     </View>
   );
 }
