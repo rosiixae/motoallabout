@@ -4,3 +4,7 @@
 # Produktionsdatenbank eingespielt. Auth-, API- und Seed-Einstellungen
 # in dieser Datei werden für die Produktion ignoriert.
 project_id = "motoallabout"
+
+# WS5: Die Funktion prüft Cron-Passwort bzw. Login selbst.
+[functions.reminders]
+verify_jwt = false

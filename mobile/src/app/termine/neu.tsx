@@ -88,7 +88,7 @@ export default function NeuerTermin() {
         phone: isWorkshop ? clean(phone) : null,
         website: isWorkshop ? clean(website) : null,
       });
-      await scheduleEventReminder(title.trim(), start, !time.trim());
+      await scheduleEventReminder(title.trim(), start, !time.trim(), id);
       router.replace({ pathname: '/termine/[id]', params: { id } });
     } catch {
       setError('Speichern hat nicht geklappt. Bitte versuche es nochmals.');

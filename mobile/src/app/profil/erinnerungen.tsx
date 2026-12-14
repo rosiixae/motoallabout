@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { AppState, Linking, Platform, Switch, View } from 'react-native';
 
 import { Body, Button, Card, Chip, ErrorBox, H2, Loading, Screen, Small } from '@/components/ui';
+import { WebPushCard } from '@/components/WebPushCard';
 import { useAuth } from '@/lib/auth';
 import {
   deleteOverride,
@@ -15,6 +16,7 @@ import { formatNumber } from '@/lib/format';
 import { useGarage } from '@/lib/garage';
 import { useFocusData } from '@/lib/hooks';
 import { ensurePermission, hasPermission, hasWeeklyKmReminder, setWeeklyKmReminder } from '@/lib/notifications';
+import { EMAIL_DIGEST_AVAILABLE } from '@/lib/notificationsWeb';
 import type { NotificationPreferences } from '@/lib/types';
 import { colors, useTheme } from '@/theme/theme';
 
@@ -29,6 +31,15 @@ function Toggle({ label, hint, value, onChange }: { label: string; hint?: string
       <Switch value={value} onValueChange={onChange} trackColor={{ true: accent.accent, false: colors.track }} accessibilityLabel={label} />
     </View>
   );
+}
+
+/** Zeitzone des Geräts, damit die E-Mail am Montagmorgen Ortszeit kommt. */
+function localTimeZone(): string {
+  try {
+    return Intl.DateTimeFormat().resolvedOptions().timeZone || 'Europe/Zurich';
+  } catch {
+    return 'Europe/Zurich';
+  }
 }
 
 export default function Erinnerungen() {
@@ -79,9 +90,7 @@ export default function Erinnerungen() {
   return (
     <Screen title="Erinnerungen" onBack={() => router.back()}>
       {Platform.OS === 'web' ? (
-        <Card style={{ backgroundColor: colors.warningSoft, borderColor: '#FCD34D' }}>
-          <Body>In der Web-Version gibt es noch keine Mitteilungen. Deine Einstellungen werden gespeichert und gelten in der Handy-App.</Body>
-        </Card>
+        <WebPushCard />
       ) : !permission ? (
         <Card style={{ backgroundColor: colors.warningSoft, borderColor: '#FCD34D' }}>
           <Body>Mitteilungen sind für MotoAllAbout ausgeschaltet. Du kannst sie in den Einstellungen deines Handys einschalten.</Body>
@@ -115,6 +124,21 @@ export default function Erinnerungen() {
                 void setWeeklyKmReminder(v).then(() => hasPermission().then(setPermission));
               }}
             />
+          </Card>
+          <Card>
+            {EMAIL_DIGEST_AVAILABLE ? (
+              <Toggle
+                label="Wochen-Zusammenfassung per E-Mail"
+                hint="Jeden Montag eine E-Mail mit dem, was in den nächsten zwei Wochen ansteht"
+                value={prefs.email_digest}
+                onChange={(v) => change(v ? { email_digest: v, timezone: localTimeZone() } : { email_digest: v })}
+              />
+            ) : (
+              <>
+                <Body style={{ fontWeight: '600' }}>Wochen-Zusammenfassung per E-Mail</Body>
+                <Small>Kommt bald: jeden Montag eine E-Mail mit dem, was ansteht.</Small>
+              </>
+            )}
           </Card>
           <Card>
             <H2>Wie früh erinnern?</H2>
