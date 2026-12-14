@@ -1,13 +1,16 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { KeyboardAvoidingView, Platform } from 'react-native';
+import { KeyboardAvoidingView, Platform, Text } from 'react-native';
 
-import { Body, Button, Card, ErrorBox, Field, H2, Screen } from '@/components/ui';
-import { authErrorText } from '@/lib/auth';
-import { supabase, webRedirect } from '@/lib/supabase';
+import { Body, Button, Card, Checkbox, ErrorBox, Field, H2, Screen } from '@/components/ui';
+import { authErrorText, emailLinkTo, TERMS_VERSION } from '@/lib/auth';
+import { supabase } from '@/lib/supabase';
+import { useTheme } from '@/theme/theme';
 
 export default function Register() {
   const router = useRouter();
+  const { accent } = useTheme();
+  const [terms, setTerms] = useState(false);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -21,11 +24,16 @@ export default function Register() {
     if (!email.trim() || !password) return setError('Bitte E-Mail und Passwort eingeben.');
     if (password.length < 8) return setError('Das Passwort muss mindestens 8 Zeichen haben.');
     if (password !== password2) return setError('Die beiden Passwörter sind nicht gleich.');
+    if (!terms) return setError('Bitte stimme den Nutzungsbedingungen und der Datenschutzerklärung zu.');
     setBusy(true);
     const { data, error: err } = await supabase.auth.signUp({
       email: email.trim(),
       password,
-      options: { data: { display_name: name.trim() || null }, emailRedirectTo: webRedirect('/') },
+      options: {
+        // Die Datenbank speichert die Zustimmung mit Serverzeit (Migration 030).
+        data: { display_name: name.trim() || null, terms_accepted: true, terms_version: TERMS_VERSION },
+        emailRedirectTo: emailLinkTo('/bestaetigt'),
+      },
     });
     setBusy(false);
     if (err) return setError(authErrorText(err.message));
@@ -79,6 +87,19 @@ export default function Register() {
           textContentType="newPassword"
           onSubmitEditing={signUp}
         />
+        <Checkbox checked={terms} onChange={setTerms} label="Ich stimme den Nutzungsbedingungen und der Datenschutzerklärung zu">
+          <Body>
+            Ich stimme den{' '}
+            <Text style={{ color: accent.accent, fontWeight: '600' }} accessibilityRole="link" onPress={(e) => { e.stopPropagation(); router.push('/nutzungsbedingungen'); }}>
+              Nutzungsbedingungen
+            </Text>{' '}
+            und der{' '}
+            <Text style={{ color: accent.accent, fontWeight: '600' }} accessibilityRole="link" onPress={(e) => { e.stopPropagation(); router.push('/datenschutz'); }}>
+              Datenschutzerklärung
+            </Text>{' '}
+            zu.
+          </Body>
+        </Checkbox>
         {error ? <ErrorBox message={error} /> : null}
         <Button label="Konto erstellen" onPress={signUp} loading={busy} />
       </Screen>

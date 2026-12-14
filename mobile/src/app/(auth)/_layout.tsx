@@ -1,12 +1,18 @@
-import { Redirect, Stack } from 'expo-router';
+import { Redirect, Stack, useSegments } from 'expo-router';
 
 import { Loading } from '@/components/ui';
 import { useAuth } from '@/lib/auth';
 import { colors } from '@/theme/theme';
 
+// Seiten, die auch mit Anmeldung offen bleiben (sie kommen aus Links in E-Mails).
+const OPEN_WITH_SESSION = ['passwort-neu', 'bestaetigt'];
+
 export default function AuthLayout() {
-  const { session, loading } = useAuth();
+  const { session, loading, recovery } = useAuth();
+  const segments = useSegments();
+  const page = segments[segments.length - 1] ?? '';
   if (loading) return <Loading />;
-  if (session) return <Redirect href="/home" />;
+  const stay = OPEN_WITH_SESSION.includes(page) || (recovery && page === 'passwort');
+  if (session && !stay) return <Redirect href="/home" />;
   return <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.background } }} />;
 }
