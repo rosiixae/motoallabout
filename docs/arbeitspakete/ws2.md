@@ -24,7 +24,8 @@ Stand: 13.12.2026
 - Datenschutz nennt das Admin-Protokoll bei Sperren/Löschen (WS4, E-Mail nach 12 Monaten entfernt) und dass Handy-Erinnerungen lokal geplant werden.
 - Datenschutz nennt die gespeicherte Zustimmung (`profiles.terms_accepted_at`/`terms_version`, WS3).
 - Datenschutz nach revDSG (Art. 19 ff.) und DSGVO: Verantwortliche, Datenarten, Zwecke und Rechtsgrundlagen, eigene Statistik `app_events` (Hinweis aus WS1: Datenarten, Zweck, Konto-ID wird beim Löschen entfernt), lokaler Speicher statt Cookies, Auftragsbearbeiter Supabase (EU, Irland, `eu-west-1`) und Vercel, Übermittlung USA (DPF bzw. Standardvertragsklauseln), Aufbewahrung, Rechte, EDÖB, Sicherheit.
-- **Muss nachgeführt werden**, sobald es live ist: E-Mail-Dienst/SMTP (WS3/WS7), Web-Push (WS5), Fehler-Monitoring und Besucherstatistik (WS7), Fotos/Belege (WS6), Zahlungen/Stripe (WS9, plus eigene Abo-Bedingungen).
+- Web-Push (WS5) ist seit 14.12. drin: Push-Dienste Google/Apple/Mozilla/Microsoft, Abo pro Browser, geplante Erinnerungen 60 Tage, Versand-Protokoll 180 Tage. Landing-FAQ «Bekomme ich Erinnerungen?» angepasst.
+- **Muss nachgeführt werden**, sobald es live ist: E-Mail-Dienst/SMTP und E-Mail-Wochenzusammenfassung (WS3/WS5/WS7, heute ausgeblendet; dann E-Mail-Dienst z. B. Resend nennen: erhält Adresse und Inhalt der Zusammenfassung), Fehler-Monitoring und Besucherstatistik (WS7), Fotos/Belege (WS6), Zahlungen/Stripe (WS9, plus eigene Abo-Bedingungen).
 - Versprechen: Aussagen wie «keine Werbung», «kein Datenverkauf», «Grundfunktionen bleiben gratis» stehen nicht drin, bis Rosalie sie bestätigt.
 - Aufbewahrung Kontakt-Nachrichten «höchstens zwei Jahre»: braucht eine Löschroutine (mit 2.4 bzw. WS4 umsetzen).
 - Nutzungsbedingungen: Richtwerte statt Werkstatt, Konto, Verbote, Inhalte, Verfügbarkeit, Haftung soweit gesetzlich zulässig, Änderungen, Schweizer Recht.
