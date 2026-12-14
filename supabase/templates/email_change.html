@@ -1,0 +1,11 @@
+<!-- MotoAllAbout · E-Mail-Vorlage «Neue E-Mail-Adresse bestätigen» (Supabase Auth). Anleitung: supabase/templates/README.md -->
+<div style="font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.5; color: #16191D; max-width: 520px; margin: 0 auto; padding: 24px;">
+  <p style="font-size: 22px; font-weight: bold; margin: 0 0 16px;">MotoAllAbout</p>
+  <p style="font-size: 20px; font-weight: bold; margin: 0 0 12px;">Neue E-Mail-Adresse bestätigen</p>
+  <p>Hallo</p>
+  <p>Du möchtest die E-Mail-Adresse deines Kontos von {{ .Email }} zu {{ .NewEmail }} ändern. Bitte bestätige die Änderung.</p>
+  <p style="margin: 24px 0;"><a href="{{ .ConfirmationURL }}" style="background: #C2410C; color: #FFFFFF; text-decoration: none; font-weight: bold; padding: 14px 22px; border-radius: 10px; display: inline-block;">Änderung bestätigen</a></p>
+  <p style="font-size: 13px; color: #5B6168;">Knopf geht nicht? Kopiere diesen Link in den Browser:<br><a href="{{ .ConfirmationURL }}" style="color: #C2410C; word-break: break-all;">{{ .ConfirmationURL }}</a></p>
+  <p style="font-size: 13px; color: #5B6168; margin-top: 32px;">Du hast keine Änderung angefordert? Dann ignoriere dieses Mail und ändere zur Sicherheit dein Passwort.</p>
+  <p style="font-size: 13px; color: #5B6168;">Freundliche Grüsse<br>MotoAllAbout</p>
+</div>
