@@ -17,4 +17,4 @@ export const anbieter = {
 };
 
 /** Stand aller Rechtstexte. */
-export const LEGAL_UPDATED = '13.12.2026';
+export const LEGAL_UPDATED = '14.12.2026';

@@ -96,7 +96,7 @@ export const faq = [
   },
   {
     q: 'Bekomme ich Erinnerungen?',
-    a: 'Erinnerungen im Browser sind in Arbeit. Bis dahin siehst du alle Fälligkeiten jederzeit auf der Startseite der App.',
+    a: 'Ja. Schalte im Profil unter «Erinnerungen» die Mitteilungen ein. Auf iPhone und iPad geht das nur, wenn du die App auf den Home-Bildschirm gelegt hast (ab iOS 16.4).',
   },
   {
     q: 'Wo sind meine Daten gespeichert?',
