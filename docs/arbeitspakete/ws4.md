@@ -6,8 +6,8 @@ Stand: 13.12.2026 · Bereich: `mobile/src/app/admin/**`, `mobile/src/lib/admin/*
 
 | Paket | Inhalt | Stand |
 |---|---|---|
-| 4.1 | Übersicht: Kennzahlen und Verlauf | PR offen |
-| 4.2 | Nutzerliste: suchen, Detail, sperren, löschen | folgt |
+| 4.1 | Übersicht: Kennzahlen und Verlauf | gemergt (#8), Migration 040 live |
+| 4.2 | Nutzerliste: suchen, Detail, sperren, löschen | PR offen |
 | 4.3 | Modellkatalog und von Hand erfasste Motorräder | folgt |
 | 4.4 | Inhalte: Tipps und Warnleuchten | folgt |
 | 4.5 | Werkstätten | folgt |
@@ -32,5 +32,24 @@ Stand: 13.12.2026 · Bereich: `mobile/src/app/admin/**`, `mobile/src/lib/admin/*
 - Migration in einer Transaktion auf der Live-Datenbank ausprobiert und zurückgerollt: Admin bekommt Zahlen, Nicht-Admin bekommt `not allowed`.
 - `npm run typecheck` und `expo export --platform web` laufen durch.
 
+## 4.2 Nutzer
+
+### Datenbank (Migration 041)
+- Tabelle `admin_audit_log` (wer, wann, Aktion, betroffenes Konto mit E-Mail). Lesen nur Admins, schreiben nur über die Admin-Funktionen. Die E-Mail bleibt nach dem Löschen stehen, damit nachvollziehbar ist, was gelöscht wurde. **Frist: 12 Monate**, danach leert ein täglicher Auftrag (`pg_cron`, `admin-audit-log-expire-emails`, 03:15 UTC) die E-Mail; der Eintrag selbst (Aktion, Datum, Konto-ID) bleibt.
+- `admin_list_users(p_search, p_limit, p_offset)`: Suche in E-Mail und Name (Teiltext, gross/klein egal), neueste zuerst, max. 200 pro Seite, `total_count` für «weitere laden».
+- `admin_get_user(p_user_id)`: Registrierung, Bestätigung, letzte Anmeldung, zuletzt in der App, Geräte, Anzahl Wartungen/Termine, Motorräder (Name, Jahrgang, Katalog oder von Hand). Keine Notizen, Kosten oder Fotos.
+- `admin_set_user_blocked(p_user_id, p_blocked)`: setzt `auth.users.banned_until` auf 100 Jahre (wie `ban_duration` im Supabase-Admin-API) und löscht alle Sitzungen; entsperren setzt es leer. Ein schon ausgestelltes Zugangs-Token gilt höchstens bis zu seinem Ablauf (Standard 1 Stunde).
+- `admin_delete_user(p_user_id)`: löscht das Konto, alle eigenen Daten gehen per `on delete cascade` mit (wie `delete_my_account`).
+- Sperren und Löschen gehen nie für das eigene Konto und nie für Admins (`admin_check_target`, nicht über die API aufrufbar).
+
+### App
+- `/admin/nutzer`: Suche, Liste (Name oder E-Mail, Status, seit wann, Anzahl Motorräder), 50 pro Seite.
+- `/admin/nutzer/[id]`: Angaben, Nutzung, Motorräder, Knöpfe «Konto sperren»/«Sperre aufheben» und «Konto löschen», beide mit Rückfrage.
+
+- Gesperrte Konten sehen beim Login: «Dieses Konto ist gesperrt …» (eine Zeile in `authErrorText`, `src/lib/auth.tsx`).
+
+## Hinweise für andere Workstreams
+- **WS2 (Datenschutzerklärung)**: Bei einer Löschung oder Sperre durch die Betreiberin werden E-Mail-Adresse, Datum und Aktion im Admin-Protokoll gespeichert, um die Löschung nachweisen zu können. Die E-Mail wird nach 12 Monaten entfernt.
+
 ## Offen
-- Nach dem Merge: Migration 040 auf Supabase einspielen, danach Security Advisors prüfen.
+- Nach dem Merge von 4.2: Migration 041 einspielen (Version auf 20261213230041 setzen), Advisors prüfen. Die Advisor-Warnung «authenticated kann security definer ausführen» ist bei den admin_*-Funktionen gewollt (sie prüfen is_admin()).

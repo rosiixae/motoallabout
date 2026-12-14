@@ -51,7 +51,7 @@ export default function AdminHome() {
           <StatTile
             label="Wartungen"
             value={o?.maintenance_events ?? null}
-            detail={o ? `letzte 30 Tage: ${formatNumber(o.maintenance_30d)}` : undefined}
+            detail={o ? `erfasst in den letzten 30 Tagen: ${formatNumber(o.maintenance_30d)}` : undefined}
           />
           <StatTile
             label="Termine"
@@ -78,6 +78,7 @@ export default function AdminHome() {
             <DailyBars title="Neue Nutzer" points={daily.map((d) => ({ day: d.day, value: d.new_users }))} />
             <DailyBars title="Aktive Nutzer" points={daily.map((d) => ({ day: d.day, value: d.active_users }))} />
             <DailyBars title="Erfasste Wartungen" points={daily.map((d) => ({ day: d.day, value: d.maintenance }))} />
+            <Small>Aktive Nutzer werden erst seit dem 13.12.2026 gezählt; frühere Tage zeigen darum 0.</Small>
           </>
         )}
       </Card>
