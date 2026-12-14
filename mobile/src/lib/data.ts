@@ -346,6 +346,8 @@ export async function getTips(): Promise<Tip[]> {
     await supabase
       .from('tips')
       .select('id, category_code, slug, difficulty, sort_order, tip_translations(locale_code, title, summary, body_md)')
+      // nur veröffentlichte (Admins dürfen auch Entwürfe lesen, WS4)
+      .lte('published_at', new Date().toISOString())
       .order('sort_order'),
   );
 }
@@ -356,6 +358,7 @@ export async function getTip(slug: string): Promise<Tip | null> {
       .from('tips')
       .select('id, category_code, slug, difficulty, sort_order, tip_translations(locale_code, title, summary, body_md)')
       .eq('slug', slug)
+      .lte('published_at', new Date().toISOString())
       .maybeSingle(),
   );
 }

@@ -8,8 +8,8 @@ Stand: 13.12.2026 · Bereich: `mobile/src/app/admin/**`, `mobile/src/lib/admin/*
 |---|---|---|
 | 4.1 | Übersicht: Kennzahlen und Verlauf | gemergt (#8), Migration 040 live |
 | 4.2 | Nutzerliste: suchen, Detail, sperren, löschen | gemergt (#11), Migration 041 live |
-| 4.3 | Modellkatalog und von Hand erfasste Motorräder | PR offen |
-| 4.4 | Inhalte: Tipps und Warnleuchten | folgt |
+| 4.3 | Modellkatalog und von Hand erfasste Motorräder | gemergt (#15), Migration 042 live |
+| 4.4 | Inhalte: Tipps und Warnleuchten | PR offen |
 | 4.5 | Werkstätten | folgt |
 | 4.6 | Postfach (braucht WS2 2.4 und WS6 6.7) | zuletzt |
 | 4.7 | System: Links, Advisors, Mitteilungen | folgt |
@@ -65,8 +65,22 @@ Stand: 13.12.2026 · Bereich: `mobile/src/app/admin/**`, `mobile/src/lib/admin/*
 ### Noch nicht
 - Von Hand erfasste Motorräder werden nach dem Aufnehmen nicht automatisch mit dem neuen Katalogmodell verknüpft (würde Nutzerdaten ändern). Kann als eigenes Paket folgen.
 
+## 4.4 Inhalte
+
+### Datenbank (Migration 043)
+- Regeln «admin insert/update/delete» mit `is_admin()` auf `tips`, `tip_translations`, `warning_lights`, `warning_light_translations`, dazu Grants an `authenticated`.
+- Neue Regel «admin read» auf `tips`: Admins sehen auch Entwürfe. Damit Entwürfe nicht in der normalen Tipp-Liste einer Admin-Person auftauchen, filtern `getTips()` und `getTip()` in `src/lib/data.ts` jetzt auf `published_at <= jetzt` (vorher erledigte das nur die Regel).
+- Neue Tabellen `tip_sources` und `warning_light_sources` (Verknüpfung zu `data_sources`): RLS an, `revoke all`, Lesen für alle, Einfügen/Löschen nur Admins.
+
+### App
+- `/admin/inhalte`: Tipps (Kategorie, Entwurf oder veröffentlicht, Anzahl Quellen) und Warnleuchten (Dringlichkeit, Anzahl Quellen).
+- `/admin/inhalte/tipp/[id]` (`neu` für einen neuen Tipp): Titel, Kurzfassung, Text (Markdown), Kategorie, Schwierigkeit, Reihenfolge; veröffentlichen/zurückziehen mit Rückfrage; Quellen; löschen. Neue Tipps starten als Entwurf, die Adresse (`slug`) entsteht aus dem Titel und bleibt danach fest.
+- `/admin/inhalte/warnleuchte/[code]`: Name, andere Namen, Bedeutung, «Was tun?», Farben, Dringlichkeit, genormtes Symbol; Quellen.
+- Quellenpflicht: Veröffentlichen nur mit mindestens einer Quelle; bei einem veröffentlichten Tipp lässt sich die letzte Quelle nicht entfernen. Bestehende Tipps und Warnleuchten haben noch keine Quellen verknüpft (Liste zeigt «ohne Quelle»); sie bleiben sichtbar, bis Rosalie Quellen ergänzt.
+- Neue Warnleuchten anlegen geht noch nicht (braucht ein Symbol in der App).
+
 ## Hinweise für andere Workstreams
 - **WS2 (Datenschutzerklärung)**: Bei einer Löschung oder Sperre durch die Betreiberin werden E-Mail-Adresse, Datum und Aktion im Admin-Protokoll gespeichert, um die Löschung nachweisen zu können. Die E-Mail wird nach 12 Monaten entfernt.
 
 ## Offen
-- Nach dem Merge von 4.3: Migration 042 einspielen (Version auf 20261214090042 setzen), Advisors prüfen. Die Advisor-Warnung «authenticated kann security definer ausführen» ist bei den admin_*-Funktionen gewollt (sie prüfen is_admin()).
+- Nach dem Merge von 4.4: Migration 043 einspielen (Version auf 20261214100043 setzen), Advisors prüfen. Die Advisor-Warnung «authenticated kann security definer ausführen» ist bei den admin_*-Funktionen gewollt (sie prüfen is_admin()).

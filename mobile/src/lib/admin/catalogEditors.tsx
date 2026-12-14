@@ -21,7 +21,11 @@ import { Alert } from '@/lib/alert';
 import { toIsoDate } from '@/lib/format';
 import { parseInterval } from '@/lib/maintenance';
 
+/** Fehler mit einem Text, der so der Admin-Person gezeigt werden darf. */
+export class UserFacingError extends Error {}
+
 export function errorText(e: unknown): string {
+  if (e instanceof UserFacingError) return e.message;
   return catalogErrorText(e instanceof Error ? e.message : '');
 }
 
