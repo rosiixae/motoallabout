@@ -25,7 +25,7 @@ const TABLES: { table: string; columns: string }[] = [
   // Geplante Web-Erinnerungen (WS5)
   { table: 'reminder_queue', columns: '*' },
   // Geräte-Schlüssel (token, p256dh, auth_secret) nicht in die Datei schreiben
-  { table: 'push_tokens', columns: 'id, platform, last_seen_at, created_at' },
+  { table: 'push_tokens', columns: 'id, platform, user_agent, last_seen_at, created_at' },
 ];
 
 async function loadExport(): Promise<AccountExport> {
