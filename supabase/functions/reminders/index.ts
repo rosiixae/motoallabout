@@ -29,6 +29,7 @@ import {
   type Digest,
   digestDue,
   digestIsEmpty,
+  isAllowedPushEndpoint,
   nextOccurrence,
   type Prefs,
   type QueueRow,
@@ -123,7 +124,7 @@ async function loadTokens(db: SupabaseClient, userIds: string[]): Promise<Map<st
     .in('user_id', userIds);
   if (error) throw error;
   for (const t of (data ?? []) as Token[]) {
-    if (!t.p256dh || !t.auth_secret) continue;
+    if (!t.p256dh || !t.auth_secret || !isAllowedPushEndpoint(t.token)) continue;
     map.set(t.user_id, [...(map.get(t.user_id) ?? []), t]);
   }
   return map;

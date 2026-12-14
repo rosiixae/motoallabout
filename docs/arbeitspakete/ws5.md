@@ -1,6 +1,6 @@
 # WS5 PWA & Erinnerungen
 
-Stand: 13.12.2026 · Paket 5.1 (Web-Push) und 5.2 (E-Mail-Zusammenfassung). Pakete 5.3 bis 5.5 folgen in einem eigenen PR.
+Stand: 13.12.2026 · Paket 5.1 (Web-Push) und 5.2 (E-Mail-Zusammenfassung) in PR #13; 5.3 bis 5.5 (Hinweise, Offline, Manifest) und die Push-Adress-Regel im Folge-PR.
 
 ## Was es gibt
 
@@ -65,5 +65,17 @@ Grenzen gegen Missbrauch: höchstens 100 Erinnerungen pro Abgleich, 500 pro Pers
 - Kilometer-Erinnerung: Schalter im Browser gilt für den Browser, auf dem Handy für das Handy (lokal).
 - Gelöschte Termine: Die Funktion prüft vor dem Versand, ob es den Termin noch gibt.
 
-## Offen (nächster PR)
-- 5.3 Installations-Hinweis und «Neue Version verfügbar», 5.4 Offline-Meldung, 5.5 Icons/Lighthouse.
+### Hinweise in der Webapp (5.3, 5.4)
+`src/components/PwaBanner.tsx` (eingebunden in `_layout.tsx`, nur im Browser) zeigt oben genau einen Hinweis, in dieser Reihenfolge:
+1. **Keine Verbindung**: «Du siehst, was zuletzt geladen war. Speichern geht erst wieder mit Verbindung.»
+2. **Neue Version**: Sobald ein neuer Service Worker übernimmt, Knopf «Jetzt neu laden». Beim Zurückkehren in die App fragt sie nach einer neuen Version.
+3. **Installieren** (nur angemeldet, nicht auf Landing/Login/Admin/Onboarding): Chrome/Android mit Knopf «Installieren», iPhone-Safari mit Anleitung «Teilen → Zum Home-Bildschirm». «Später» blendet ihn 30 Tage aus.
+Logik in `src/lib/pwa.ts` (`useOnline`, `useUpdateAvailable`, `useInstallHint`).
+
+**Offline-Daten (Entscheid):** Persönliche Daten werden bewusst *nicht* dauerhaft im Browser gespeichert (geteilte Geräte, Datenschutz; so steht es schon in `sw.js`). Ohne Netz bleibt sichtbar, was im offenen Fenster schon geladen ist, und die Meldung oben erklärt es. Ein echter Offline-Speicher wäre ein eigener Entscheid (Frage an Rosalie).
+
+### Manifest (5.5)
+`id`, `categories` ergänzt. Icons 192, 512, maskable 512, Apple-Touch und Favicon sind da (Platzhalter bis zum Designkit, WS8). Lighthouse hat seit Version 12 keine eigene PWA-Wertung mehr; geprüft wurden die Installierbarkeits-Kriterien von Chrome (Manifest mit Name, Icons 192/512, `start_url`, `display: standalone`, Service Worker mit fetch-Handler): erfüllt.
+
+### Nur bekannte Push-Dienste (Migration 062)
+Web-Push-Adressen nur bei Google (`fcm.googleapis.com`), Apple (`*.push.apple.com`), Mozilla (`*.push.services.mozilla.com`) und Microsoft (`*.notify.windows.com`). Gleiche Regel in der Datenbank (Constraint) und in der Edge Function (`isAllowedPushEndpoint`). So kann niemand den Server Anfragen an beliebige Adressen schicken lassen.
