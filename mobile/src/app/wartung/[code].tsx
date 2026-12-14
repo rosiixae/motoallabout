@@ -126,6 +126,13 @@ export default function WartungDetail() {
         </Card>
       ) : null}
 
+      {code === 'winter_prep' || code === 'spring_check' ? (
+        <Button
+          label="Checkliste öffnen"
+          variant="secondary"
+          onPress={() => router.push({ pathname: '/wartung/saison', params: { art: code === 'winter_prep' ? 'winter' : 'spring' } })}
+        />
+      ) : null}
       <Button label="Als erledigt eintragen" icon="check" onPress={() => router.push({ pathname: '/wartung/neu', params: { task: code } })} />
       {isWorkshop ? (
         <Button label="Werkstatt-Termin planen" variant="secondary" onPress={() => router.push({ pathname: '/termin', params: { task: code } })} />
