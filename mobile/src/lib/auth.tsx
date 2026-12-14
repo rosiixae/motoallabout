@@ -81,6 +81,7 @@ export function useAuth(): AuthValue {
 export function authErrorText(message: string): string {
   const m = message.toLowerCase();
   if (m.includes('invalid login credentials')) return 'E-Mail oder Passwort stimmt nicht.';
+  if (m.includes('banned')) return 'Dieses Konto ist gesperrt. Bei Fragen melde dich über das Kontaktformular.';
   if (m.includes('email not confirmed')) return 'Bitte bestätige zuerst deine E-Mail-Adresse (Link im Mail).';
   if (m.includes('user already registered')) return 'Mit dieser E-Mail gibt es schon ein Konto.';
   if (m.includes('password should be at least')) return 'Das Passwort muss mindestens 6 Zeichen haben.';
