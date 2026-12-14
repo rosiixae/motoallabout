@@ -2,6 +2,7 @@ import type { Session } from '@supabase/supabase-js';
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import { Platform } from 'react-native';
 
+import { disableWebPush } from './notificationsWeb';
 import { supabase } from './supabase';
 
 /**
@@ -71,6 +72,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   return (
     <AuthContext.Provider value={{ session, userId: session?.user.id ?? null, loading, recovery }}>{children}</AuthContext.Provider>
   );
+}
+
+/**
+ * Abmelden. Im Browser zuerst die Web-Erinnerungen dieses Browsers abschalten,
+ * damit ein geteilter Computer keine Mitteilungen der vorherigen Person bekommt.
+ * Das darf das Abmelden nie blockieren (Fehler werden ignoriert, max. 3 Sekunden).
+ */
+export async function signOut(): Promise<void> {
+  if (Platform.OS === 'web') {
+    try {
+      await Promise.race([disableWebPush(), new Promise((resolve) => setTimeout(resolve, 3000))]);
+    } catch {
+      // Abmelden geht trotzdem weiter
+    }
+  }
+  await supabase.auth.signOut();
 }
 
 export function useAuth(): AuthValue {

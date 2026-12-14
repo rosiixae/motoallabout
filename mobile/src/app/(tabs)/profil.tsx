@@ -4,7 +4,7 @@ import { Pressable, Text, View } from 'react-native';
 
 import { Icon } from '@/components/Icon';
 import { Body, Button, Card, ListRow, Screen, Small } from '@/components/ui';
-import { useAuth } from '@/lib/auth';
+import { signOut as signOutEverywhere, useAuth } from '@/lib/auth';
 import { getProfile } from '@/lib/data';
 import { useIsAdmin } from '@/lib/roles';
 import { useFocusData } from '@/lib/hooks';
@@ -23,7 +23,7 @@ export default function Profil() {
   function signOut() {
     Alert.alert('Abmelden?', 'Deine Daten bleiben gespeichert.', [
       { text: 'Abbrechen', style: 'cancel' },
-      { text: 'Abmelden', style: 'destructive', onPress: () => void supabase.auth.signOut() },
+      { text: 'Abmelden', style: 'destructive', onPress: () => void signOutEverywhere() },
     ]);
   }
 
@@ -44,7 +44,7 @@ export default function Profil() {
               Alert.alert('Das hat nicht geklappt', 'Bitte versuche es später nochmals.');
               return;
             }
-            await supabase.auth.signOut();
+            await signOutEverywhere();
           },
         },
       ],
