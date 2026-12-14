@@ -12,7 +12,8 @@ export type AppEventName =
   | 'session_start'
   | 'bike_added'
   | 'maintenance_logged'
-  | 'calendar_event_added';
+  | 'calendar_event_added'
+  | 'onboarding_completed';
 
 type Props = Record<string, string | number | boolean | null>;
 
