@@ -22,7 +22,9 @@ const TABLES: { table: string; columns: string }[] = [
   { table: 'attachments', columns: '*' },
   { table: 'favorite_workshops', columns: '*' },
   { table: 'notifications', columns: '*' },
-  // Den Geräte-Schlüssel selbst nicht in die Datei schreiben
+  // Geplante Web-Erinnerungen (WS5)
+  { table: 'reminder_queue', columns: '*' },
+  // Geräte-Schlüssel (token, p256dh, auth_secret) nicht in die Datei schreiben
   { table: 'push_tokens', columns: 'id, platform, last_seen_at, created_at' },
 ];
 
