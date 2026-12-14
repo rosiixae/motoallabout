@@ -7,8 +7,8 @@ Stand: 13.12.2026 · Bereich: `mobile/src/app/admin/**`, `mobile/src/lib/admin/*
 | Paket | Inhalt | Stand |
 |---|---|---|
 | 4.1 | Übersicht: Kennzahlen und Verlauf | gemergt (#8), Migration 040 live |
-| 4.2 | Nutzerliste: suchen, Detail, sperren, löschen | PR offen |
-| 4.3 | Modellkatalog und von Hand erfasste Motorräder | folgt |
+| 4.2 | Nutzerliste: suchen, Detail, sperren, löschen | gemergt (#11), Migration 041 live |
+| 4.3 | Modellkatalog und von Hand erfasste Motorräder | PR offen |
 | 4.4 | Inhalte: Tipps und Warnleuchten | folgt |
 | 4.5 | Werkstätten | folgt |
 | 4.6 | Postfach (braucht WS2 2.4 und WS6 6.7) | zuletzt |
@@ -48,8 +48,25 @@ Stand: 13.12.2026 · Bereich: `mobile/src/app/admin/**`, `mobile/src/lib/admin/*
 
 - Gesperrte Konten sehen beim Login: «Dieses Konto ist gesperrt …» (eine Zeile in `authErrorText`, `src/lib/auth.tsx`).
 
+## 4.3 Modellkatalog
+
+### Datenbank (Migration 042)
+- Regeln «admin insert/update/delete» mit `is_admin()` auf `manufacturers`, `models`, `model_variants`, `data_sources`, `model_maintenance_intervals`, `model_maintenance_interval_sources`, `model_variant_sources`, dazu `grant insert, update, delete` an `authenticated`. Ohne Admin-Rolle greift keine Regel: Ändern bleibt für alle anderen verboten, Lesen bleibt wie bisher für alle offen. `anon` bekommt keine Schreibrechte.
+- `admin_custom_motorcycles()`: von Hand erfasste Motorräder (ohne Katalogmodell), gruppiert nach Marke und Modell, mit Anzahl Motorräder und Personen. Ohne Konto-Angaben.
+
+### App
+- `/admin/katalog`: alle Varianten mit Suche und Filter nach Status (offen, prüfen, geprüft), Anzahl Intervalle und wie viele davon nicht geprüft sind.
+- `/admin/katalog/[id]`: Modell in der App ein-/ausblenden; Variante bearbeiten (Bezeichnung, Baujahre, Hubraum, Öl, Ölmenge, Notiz, Status); Quellen der Variante; jedes Intervall mit km, Monaten, «erstmals bei», Notiz, Status und eigenen Quellen; Intervall hinzufügen (nur Wartungsarten, die zum Antrieb passen) und löschen.
+- `/admin/katalog/neu`: neues Modell mit erster Variante (Marke wird angelegt, falls neu). Aus «Fehlende Modelle» vorausgefüllt.
+- `/admin/katalog/handerfasst` (Knopf und Seite heissen «Fehlende Modelle»): Antippen öffnet «Neues Modell».
+- Regeln in der App: «geprüft» geht nur mit mindestens einer Quelle (Quellenpflicht). Wird bei «geprüft» die letzte Quelle entfernt, springt der Status automatisch auf «prüfen» zurück, mit Hinweis. Neue Intervalle starten höchstens mit «prüfen». Neue Quellen bekommen den nächsten freien Code `A<n>` und das heutige Datum als «abgerufen am».
+- Code: `src/lib/admin/catalog.ts` (Daten), `src/lib/admin/catalogEditors.tsx` (Eingabe-Bausteine).
+
+### Noch nicht
+- Von Hand erfasste Motorräder werden nach dem Aufnehmen nicht automatisch mit dem neuen Katalogmodell verknüpft (würde Nutzerdaten ändern). Kann als eigenes Paket folgen.
+
 ## Hinweise für andere Workstreams
 - **WS2 (Datenschutzerklärung)**: Bei einer Löschung oder Sperre durch die Betreiberin werden E-Mail-Adresse, Datum und Aktion im Admin-Protokoll gespeichert, um die Löschung nachweisen zu können. Die E-Mail wird nach 12 Monaten entfernt.
 
 ## Offen
-- Nach dem Merge von 4.2: Migration 041 einspielen (Version auf 20261213230041 setzen), Advisors prüfen. Die Advisor-Warnung «authenticated kann security definer ausführen» ist bei den admin_*-Funktionen gewollt (sie prüfen is_admin()).
+- Nach dem Merge von 4.3: Migration 042 einspielen (Version auf 20261214090042 setzen), Advisors prüfen. Die Advisor-Warnung «authenticated kann security definer ausführen» ist bei den admin_*-Funktionen gewollt (sie prüfen is_admin()).
