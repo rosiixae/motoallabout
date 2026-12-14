@@ -31,6 +31,14 @@ end $$;
 create policy "admin read" on public.tips
   for select to authenticated using ((select public.is_admin()));
 
+-- Texte von Entwürfen waren bisher über «public read» (using true) für
+-- alle lesbar. Neu sieht man einen Text nur, wenn man den Tipp sehen darf
+-- (veröffentlicht für alle, Entwürfe nur für Admins). Die Unterabfrage
+-- läuft mit den Regeln der aufrufenden Person.
+drop policy "public read" on public.tip_translations;
+create policy "public read" on public.tip_translations
+  for select using (exists (select 1 from public.tips t where t.id = tip_translations.tip_id));
+
 -- ---------------------------------------------------------------------
 -- Quellen für Tipps und Warnleuchten
 -- ---------------------------------------------------------------------

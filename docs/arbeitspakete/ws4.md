@@ -70,6 +70,7 @@ Stand: 13.12.2026 · Bereich: `mobile/src/app/admin/**`, `mobile/src/lib/admin/*
 ### Datenbank (Migration 043)
 - Regeln «admin insert/update/delete» mit `is_admin()` auf `tips`, `tip_translations`, `warning_lights`, `warning_light_translations`, dazu Grants an `authenticated`.
 - Neue Regel «admin read» auf `tips`: Admins sehen auch Entwürfe. Damit Entwürfe nicht in der normalen Tipp-Liste einer Admin-Person auftauchen, filtern `getTips()` und `getTip()` in `src/lib/data.ts` jetzt auf `published_at <= jetzt` (vorher erledigte das nur die Regel).
+- `tip_translations`: «public read» ist neu an den Tipp gebunden (Text nur lesbar, wenn der Tipp sichtbar ist). Vorher waren Entwurfstexte über die API für alle lesbar.
 - Neue Tabellen `tip_sources` und `warning_light_sources` (Verknüpfung zu `data_sources`): RLS an, `revoke all`, Lesen für alle, Einfügen/Löschen nur Admins.
 
 ### App
