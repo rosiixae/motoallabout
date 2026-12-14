@@ -4,7 +4,7 @@ import { View } from 'react-native';
 
 import { Button, Card, Chip, CONTENT_MAX_WIDTH, ErrorBox, Field, H2, Loading, Screen, Small } from '@/components/ui';
 import { fetchSources, type Source } from '@/lib/admin/catalog';
-import { errorText, SourceLinks } from '@/lib/admin/catalogEditors';
+import { errorText, SourceLinks, UserFacingError } from '@/lib/admin/catalogEditors';
 import {
   fetchAdminWarningLight,
   fetchSeverities,
@@ -34,7 +34,7 @@ export default function AdminWarningLightScreen() {
         <Loading />
       ) : data ? (
         <>
-          <LightForm key={data.light.code} light={data.light} severities={data.severities} onSaved={reload} />
+          <LightForm key={data.light.code} light={data.light} severities={data.severities} sourceCount={data.light.warning_light_sources.length} onSaved={reload} />
           <H2>Quellen</H2>
           <Card>
             <SourceLinks
@@ -45,6 +45,9 @@ export default function AdminWarningLightScreen() {
                 await reload();
               }}
               onUnlink={async (sid) => {
+                if (data.light.warning_light_sources.length <= 1) {
+                  throw new UserFacingError('Eine Warnleuchte braucht mindestens eine Quelle. Zuerst eine andere Quelle verknüpfen.');
+                }
                 await unlinkWarningLightSource(data.light.code, sid);
                 await reload();
               }}
@@ -57,7 +60,17 @@ export default function AdminWarningLightScreen() {
   );
 }
 
-function LightForm({ light, severities, onSaved }: { light: AdminWarningLight; severities: { code: string; name: string }[]; onSaved: () => Promise<void> }) {
+function LightForm({
+  light,
+  severities,
+  sourceCount,
+  onSaved,
+}: {
+  light: AdminWarningLight;
+  severities: { code: string; name: string }[];
+  sourceCount: number;
+  onSaved: () => Promise<void>;
+}) {
   const de = lightDe(light);
   const [name, setName] = useState(de?.name ?? '');
   const [aliases, setAliases] = useState(de?.aliases ?? '');
@@ -78,6 +91,10 @@ function LightForm({ light, severities, onSaved }: { light: AdminWarningLight; s
   const save = async () => {
     if (!name.trim() || !meaning.trim() || !action.trim()) {
       setFormError('Bitte Name, Bedeutung und «Was tun?» ausfüllen.');
+      return;
+    }
+    if (sourceCount === 0) {
+      setFormError('Speichern geht nur mit mindestens einer Quelle (unten verknüpfen). Warnleuchten-Texte sind sicherheitsrelevant und sofort live.');
       return;
     }
     setBusy(true);
@@ -103,7 +120,7 @@ function LightForm({ light, severities, onSaved }: { light: AdminWarningLight; s
 
   return (
     <>
-      <Small>Änderungen sind nach dem Speichern sofort in der App sichtbar.</Small>
+      <Small>Änderungen sind nach dem Speichern sofort in der App sichtbar. Speichern geht nur mit mindestens einer Quelle.</Small>
       <Card style={{ gap: 12 }}>
         <Field label="Name" value={name} onChangeText={touch(setName)} />
         <Field label="Andere Namen (optional)" value={aliases} onChangeText={touch(setAliases)} />

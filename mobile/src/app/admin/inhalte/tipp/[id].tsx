@@ -82,6 +82,7 @@ function TipForm({
   const [busy, setBusy] = useState<'save' | 'publish' | 'delete' | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
+  const [dirty, setDirty] = useState(false);
 
   const linked = (tip?.tip_sources ?? []).map((l) => l.data_sources).filter((s): s is Source => !!s);
   const published = tip ? tipIsPublished(tip) : false;
@@ -108,6 +109,7 @@ function TipForm({
         await updateTip(tip.id, v);
         await onSaved();
         setSaved(true);
+        setDirty(false);
       } else {
         const newId = await createTip(v);
         router.replace(`/admin/inhalte/tipp/${newId}` as Href);
@@ -127,7 +129,7 @@ function TipForm({
     }
     Alert.alert(
       published ? 'Tipp zurückziehen?' : 'Tipp veröffentlichen?',
-      published ? 'Der Tipp verschwindet sofort aus der App und wird wieder zum Entwurf.' : 'Der Tipp erscheint sofort für alle in der App. Ungespeicherte Änderungen bitte zuerst speichern.',
+      published ? 'Der Tipp verschwindet sofort aus der App und wird wieder zum Entwurf.' : 'Der Tipp erscheint sofort für alle in der App.',
       [
         { text: 'Abbrechen', style: 'cancel' },
         {
@@ -181,12 +183,12 @@ function TipForm({
       )}
 
       <Card style={{ gap: 12 }}>
-        <Field label="Titel" value={title} onChangeText={(t) => { setTitle(t); setSaved(false); }} />
-        <Field label="Kurzfassung (optional)" value={summary} onChangeText={(t) => { setSummary(t); setSaved(false); }} multiline />
+        <Field label="Titel" value={title} onChangeText={(t) => { setTitle(t); setSaved(false); setDirty(true); }} />
+        <Field label="Kurzfassung (optional)" value={summary} onChangeText={(t) => { setSummary(t); setSaved(false); setDirty(true); }} multiline />
         <Field
           label="Text"
           value={body}
-          onChangeText={(t) => { setBody(t); setSaved(false); }}
+          onChangeText={(t) => { setBody(t); setSaved(false); setDirty(true); }}
           multiline
           style={{ minHeight: 220, textAlignVertical: 'top', paddingVertical: 12 }}
           hint="Markdown: Leerzeile = neuer Absatz, «## » = Zwischentitel, «- » = Aufzählung."
@@ -196,25 +198,32 @@ function TipForm({
       <H2>Kategorie</H2>
       <View style={{ flexDirection: 'row', gap: 8, flexWrap: 'wrap' }}>
         {categories.map((c) => (
-          <Chip key={c.code} label={c.name} selected={category === c.code} onPress={() => { setCategory(c.code); setSaved(false); }} />
+          <Chip key={c.code} label={c.name} selected={category === c.code} onPress={() => { setCategory(c.code); setSaved(false); setDirty(true); }} />
         ))}
       </View>
 
       <H2>Schwierigkeit</H2>
       <View style={{ flexDirection: 'row', gap: 8, flexWrap: 'wrap' }}>
         {DIFFICULTY.map((d) => (
-          <Chip key={d.value} label={d.label} selected={difficulty === d.value} onPress={() => { setDifficulty(difficulty === d.value ? null : d.value); setSaved(false); }} />
+          <Chip key={d.value} label={d.label} selected={difficulty === d.value} onPress={() => { setDifficulty(difficulty === d.value ? null : d.value); setSaved(false); setDirty(true); }} />
         ))}
       </View>
-      <Field label="Reihenfolge" value={sort} onChangeText={(t) => { setSort(t); setSaved(false); }} inputMode="numeric" hint="Kleinere Zahl = weiter oben in der Kategorie." />
+      <Field label="Reihenfolge" value={sort} onChangeText={(t) => { setSort(t); setSaved(false); setDirty(true); }} inputMode="numeric" hint="Kleinere Zahl = weiter oben in der Kategorie." />
 
       {formError ? <ErrorBox message={formError} /> : null}
       <View style={{ flexDirection: 'row', gap: 12, flexWrap: 'wrap', alignItems: 'center' }}>
         <Button label={tip ? 'Speichern' : 'Entwurf anlegen'} loading={busy === 'save'} disabled={busy !== null} onPress={() => void save()} />
         {tip ? (
-          <Button label={published ? 'Zurückziehen' : 'Veröffentlichen'} variant="secondary" loading={busy === 'publish'} disabled={busy !== null} onPress={togglePublish} />
+          <Button
+            label={published ? 'Zurückziehen' : 'Veröffentlichen'}
+            variant="secondary"
+            loading={busy === 'publish'}
+            disabled={busy !== null || (!published && dirty)}
+            onPress={togglePublish}
+          />
         ) : null}
         {saved ? <Small>Gespeichert.</Small> : null}
+        {tip && !published && dirty ? <Small>Zuerst speichern, dann veröffentlichen.</Small> : null}
       </View>
 
       {tip ? (

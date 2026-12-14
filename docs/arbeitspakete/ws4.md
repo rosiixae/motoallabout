@@ -76,8 +76,12 @@ Stand: 13.12.2026 · Bereich: `mobile/src/app/admin/**`, `mobile/src/lib/admin/*
 - `/admin/inhalte`: Tipps (Kategorie, Entwurf oder veröffentlicht, Anzahl Quellen) und Warnleuchten (Dringlichkeit, Anzahl Quellen).
 - `/admin/inhalte/tipp/[id]` (`neu` für einen neuen Tipp): Titel, Kurzfassung, Text (Markdown), Kategorie, Schwierigkeit, Reihenfolge; veröffentlichen/zurückziehen mit Rückfrage; Quellen; löschen. Neue Tipps starten als Entwurf, die Adresse (`slug`) entsteht aus dem Titel und bleibt danach fest.
 - `/admin/inhalte/warnleuchte/[code]`: Name, andere Namen, Bedeutung, «Was tun?», Farben, Dringlichkeit, genormtes Symbol; Quellen.
-- Quellenpflicht: Veröffentlichen nur mit mindestens einer Quelle; bei einem veröffentlichten Tipp lässt sich die letzte Quelle nicht entfernen. Bestehende Tipps und Warnleuchten haben noch keine Quellen verknüpft (Liste zeigt «ohne Quelle»); sie bleiben sichtbar, bis Rosalie Quellen ergänzt.
+- Quellenpflicht: Tipps nur mit mindestens einer Quelle veröffentlichen, «Veröffentlichen» erst nach dem Speichern; bei einem veröffentlichten Tipp lässt sich die letzte Quelle nicht entfernen. Warnleuchten (sofort live, sicherheitsrelevant) lassen sich nur mit mindestens einer Quelle speichern, die letzte Quelle lässt sich nicht entfernen. Bestehende Tipps und Warnleuchten haben noch keine Quellen verknüpft (Liste zeigt «ohne Quelle»); sie bleiben sichtbar, bis Rosalie Quellen ergänzt.
 - Neue Warnleuchten anlegen geht noch nicht (braucht ein Symbol in der App).
+
+## Vor dem Launch (Inhalte)
+- Bei allen bestehenden Tipps und Warnleuchten Quellen nachtragen (heute «ohne Quelle»).
+- Wintertipp korrigieren: rät, den Motor im Winter laufen zu lassen; ADAC rät ab (siehe WS6).
 
 ## Hinweise für andere Workstreams
 - **WS2 (Datenschutzerklärung)**: Bei einer Löschung oder Sperre durch die Betreiberin werden E-Mail-Adresse, Datum und Aktion im Admin-Protokoll gespeichert, um die Löschung nachweisen zu können. Die E-Mail wird nach 12 Monaten entfernt.
