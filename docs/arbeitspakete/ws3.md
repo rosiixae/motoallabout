@@ -48,3 +48,12 @@ Stand: 13.12.2026 · Ordner: `src/app/(auth)/**`, `src/app/onboarding/**`, `src/
 - C (3.7): Daten-Export für Nutzer (JSON/CSV).
 - 3.3 Absender/SMTP: mit WS7 (eigene Domain, Mail-Dienst).
 - 3.5 Bot-Schutz und 3.6 Google/Apple/Magic Link: warten auf Rosalies Antworten im Fragebogen.
+
+## Paket C: Daten-Export für Nutzer (3.7)
+
+- Seite `/konto/daten` («Meine Daten herunterladen» im Profil, eine Zeile additiv in `(tabs)/profil.tsx`).
+- **JSON** mit allem, was zum Konto gehört: Konto (E-Mail, erstellt, letzte Anmeldung) und die eigenen Zeilen aus `profiles`, `notification_preferences`, `motorcycles`, `odometer_readings`, `motorcycle_interval_overrides`, `maintenance_events`, `maintenance_event_items`, `calendar_events`, `seasonal_checklist_checks`, `attachments`, `favorite_workshops`, `notifications`, `push_tokens` (ohne den Geräte-Schlüssel). Row Level Security liefert nur eigene Zeilen.
+- **CSV** (nur im Browser): Wartungen, eine Zeile pro erledigter Aufgabe, Semikolon und BOM für Excel, Formeln entschärft.
+- Browser: Download. Handy-App: Teilen-Dialog mit dem JSON-Text (ohne Zusatzpaket).
+- Reine Funktionen in `src/lib/account-export.ts` mit Tests.
+- Nicht enthalten: Fotos/Belege als Dateien (nur Liste), `app_events` (nur für Admins lesbar; für eine vollständige Auskunft auf Anfrage per SQL). Neue Tabellen anderer Workstreams mit eigenen Daten in `TABLES` in `app/konto/daten.tsx` ergänzen.
