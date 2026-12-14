@@ -3,6 +3,7 @@
 
 import { supabase } from './supabase';
 import { toIsoDate } from './format';
+import { track } from './track';
 import type {
   CalendarEvent,
   MaintenanceEvent,
@@ -125,13 +126,15 @@ export type MotorcycleInput = {
 };
 
 export async function createMotorcycle(ownerId: string, input: MotorcycleInput): Promise<Motorcycle> {
-  return check(
+  const created: Motorcycle = check(
     await supabase
       .from('motorcycles')
       .insert({ ...input, owner_id: ownerId })
       .select(motorcycleSelect)
       .single(),
   );
+  track('bike_added', { from_catalog: input.model_variant_id != null });
+  return created;
 }
 
 export async function updateMotorcycle(id: string, input: Partial<MotorcycleInput>): Promise<void> {
@@ -230,6 +233,7 @@ export async function addMaintenanceEvent(motorcycleId: string, input: Maintenan
     // Nach einer MFK gilt wieder die normale Regel (3 bzw. 2 Jahre)
     await supabase.from('motorcycles').update({ next_inspection_on: null }).eq('id', motorcycleId);
   }
+  track('maintenance_logged', { tasks: tasks.length, by: input.performed_by });
 }
 
 export async function deleteMaintenanceEvent(id: string): Promise<void> {
@@ -282,6 +286,7 @@ export type CalendarInput = {
 /** Legt einen Termin an und gibt seine ID zurück. */
 export async function addCalendarEvent(userId: string, input: CalendarInput): Promise<string> {
   const row = check(await supabase.from('calendar_events').insert({ ...input, user_id: userId }).select('id').single());
+  track('calendar_event_added');
   return (row as unknown as { id: string }).id;
 }
 

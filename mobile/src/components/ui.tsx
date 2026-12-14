@@ -27,10 +27,12 @@ type ScreenProps = {
   right?: ReactNode;
   children: ReactNode;
   scroll?: boolean;
+  /** Nur für Seiten in voller Breite (Landing, Admin): Inhalt mittig auf diese Breite begrenzen. */
+  maxWidth?: number;
 };
 
-export function Screen({ title, kicker, onBack, right, children, scroll = true }: ScreenProps) {
-  const content = (
+export function Screen({ title, kicker, onBack, right, children, scroll = true, maxWidth }: ScreenProps) {
+  const inner = (
     <>
       {(title || onBack || right) && (
         <View style={styles.header}>
@@ -55,6 +57,7 @@ export function Screen({ title, kicker, onBack, right, children, scroll = true }
       {children}
     </>
   );
+  const content = maxWidth ? <PageWidth maxWidth={maxWidth}>{inner}</PageWidth> : inner;
 
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
@@ -255,8 +258,45 @@ export function ErrorBox({ message }: { message: string }) {
   );
 }
 
+// ---------------------------------------------------------------------
+// Ankreuzfeld mit Text (z. B. Zustimmung). Antippen des Texts setzt das Häkchen auch.
+// Der Text darf Links enthalten; deren onPress muss e.stopPropagation() aufrufen.
+// ---------------------------------------------------------------------
+export function Checkbox({ checked, onChange, label, children }: { checked: boolean; onChange: (v: boolean) => void; label: string; children: ReactNode }) {
+  const { accent } = useTheme();
+  return (
+    <View style={styles.checkRow}>
+      <Pressable
+        onPress={() => onChange(!checked)}
+        accessibilityRole="checkbox"
+        accessibilityState={{ checked }}
+        accessibilityLabel={label}
+        hitSlop={10}
+        style={[styles.checkBox, checked && { backgroundColor: accent.accent, borderColor: accent.accent }]}
+      >
+        {checked ? <Icon name="check" size={16} color={colors.white} strokeWidth={3} /> : null}
+      </Pressable>
+      <Pressable style={{ flex: 1 }} onPress={() => onChange(!checked)} accessible={false}>
+        {children}
+      </Pressable>
+    </View>
+  );
+}
+
+// ---------------------------------------------------------------------
+// Seitenbreite für Bereiche mit voller Breite im Browser (Landing, Admin)
+// ---------------------------------------------------------------------
+/** Grösste Inhaltsbreite auf breiten Bildschirmen. */
+export const CONTENT_MAX_WIDTH = 1080;
+
+/** Hält Inhalte in der Mitte und begrenzt die Breite, damit Texte lesbar bleiben. */
+export function PageWidth({ children, maxWidth = CONTENT_MAX_WIDTH, style }: { children: ReactNode; maxWidth?: number; style?: StyleProp<ViewStyle> }) {
+  return <View style={[styles.pageWidth, { maxWidth }, style]}>{children}</View>;
+}
+
 export const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: colors.background },
+  pageWidth: { width: '100%', alignSelf: 'center', gap: 18 },
   scroll: { padding: 20, paddingTop: 16, gap: 18, paddingBottom: 40 },
   header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 12 },
   headerLeft: { flexDirection: 'row', alignItems: 'center', gap: 4, flexShrink: 1 },
@@ -299,6 +339,18 @@ export const styles = StyleSheet.create({
   badge: { alignItems: 'center', justifyContent: 'center' },
   chip: { minHeight: 44, borderRadius: 22, paddingHorizontal: 14, alignItems: 'center', justifyContent: 'center' },
   chipText: { fontSize: 14, fontWeight: '600' },
+  checkRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 12 },
+  checkBox: {
+    width: 24,
+    height: 24,
+    marginTop: 1,
+    borderRadius: 6,
+    borderWidth: 1.5,
+    borderColor: colors.inputBorder,
+    backgroundColor: colors.white,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   errorBox: {
     flexDirection: 'row',
     gap: 8,

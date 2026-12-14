@@ -17,6 +17,12 @@ Stand: 03.12.2026
 | 10b | Webapp / PWA auf Vercel (Anleitung `mobile/WEB.md`), ohne Mitteilungen | 🔄 in Arbeit |
 | 11 | Veröffentlichung: Datenschutzerklärung, App-Icon, Fotos, Store-Konten, Testpersonen | ⏳ |
 
+## Launch-Plan (ab 13.12.2026)
+
+Die Arbeit bis zum Launch läuft in Workstreams. Stand und Regeln stehen in [`docs/arbeitspakete/`](docs/arbeitspakete/README.md), nicht in dieser Datei.
+
+- [WS1 Fundament](docs/arbeitspakete/ws1.md): Admin-Rolle, Routing mit Landingpage und Admin-Bereich, Nutzungsereignisse
+
 ## Ordner
 
 - `mobile/` – die App (Expo / React Native)
