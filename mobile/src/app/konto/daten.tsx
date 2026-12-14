@@ -18,6 +18,7 @@ const TABLES: { table: string; columns: string }[] = [
   { table: 'maintenance_events', columns: '*' },
   { table: 'maintenance_event_items', columns: '*' },
   { table: 'calendar_events', columns: '*' },
+  { table: 'seasonal_checklist_checks', columns: '*' },
   { table: 'attachments', columns: '*' },
   { table: 'favorite_workshops', columns: '*' },
   { table: 'notifications', columns: '*' },
