@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /home
+Sitemap: https://motoallabout-mobile.vercel.app/sitemap.xml
