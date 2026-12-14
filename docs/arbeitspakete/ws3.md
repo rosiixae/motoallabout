@@ -57,3 +57,8 @@ Stand: 13.12.2026 · Ordner: `src/app/(auth)/**`, `src/app/onboarding/**`, `src/
 - Browser: Download. Handy-App: Teilen-Dialog mit dem JSON-Text (ohne Zusatzpaket).
 - Reine Funktionen in `src/lib/account-export.ts` mit Tests.
 - Nicht enthalten: Fotos/Belege als Dateien (nur Liste), `app_events` (nur für Admins lesbar; für eine vollständige Auskunft auf Anfrage per SQL). Neue Tabellen anderer Workstreams mit eigenen Daten in `TABLES` in `app/konto/daten.tsx` ergänzen.
+
+## Abmelden schaltet Web-Erinnerungen ab
+
+- `signOut()` in `src/lib/auth.tsx`: im Browser zuerst `disableWebPush()` (WS5), dann abmelden. Fehler werden ignoriert, höchstens 3 Sekunden Wartezeit, damit das Abmelden nie hängen bleibt.
+- Das Profil nutzt diese Funktion beim Abmelden und nach «Konto löschen». Neue Abmelde-Knöpfe immer über `signOut()` aus `auth.tsx` bauen, nicht direkt `supabase.auth.signOut()`.
