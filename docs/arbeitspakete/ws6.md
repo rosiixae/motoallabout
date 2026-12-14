@@ -5,7 +5,7 @@ Migrationsnummern für WS6: 070–089.
 
 ## 6.5 Saison-Checklisten Einwintern/Auswintern
 
-**Stand:** PR offen (Branch `ws6-saison-checklisten`)
+**Stand:** gemergt (PR #4)
 
 Was es macht:
 - Neuer Bildschirm `Wartung › Saison-Checkliste` (`mobile/src/app/wartung/saison.tsx`). Erreichbar über die Wartung «Winter-Vorbereitung» bzw. «Frühlings-Check» › «Checkliste öffnen».
@@ -37,3 +37,21 @@ Weggelassen, weil nicht belegt: Auspuff/Ansaugung abdecken, Benzin-Stabilisator,
 Offener Punkt (Folgeaufgabe, nicht WS6): Der Tipp «Wintervorbereitung» (Migration 006) rät, den Motor im Winter alle paar Wochen laufen zu lassen. ADAC rät davon ab (nur durchdrehen, nicht laufen lassen). Der Tipp sollte korrigiert werden.
 
 Später möglich: Erinnerung per Push (WS5), Saison-Checkliste auf dem Home-Bildschirm verlinken (WS1-Datei).
+
+## 6.1 Digitales Serviceheft als PDF
+
+**Stand:** PR offen (Branch `ws6-serviceheft-pdf`)
+
+Was es macht:
+- Neuer Bildschirm `Serviceheft` (`mobile/src/app/fahrzeug/serviceheft.tsx`), erreichbar über Home › Verlauf › «Serviceheft als PDF». Spalten: Datum, km, Arbeiten, Gemacht von, Kosten (wählbar), Notizen (wählbar).
+- PDF mit Angaben zum Motorrad (Jahrgang, 1. Inverkehrsetzung, Kaufdatum, km-Stand, nächste MFK) und allen Wartungen, ältester Eintrag zuerst.
+- Wählbar: Kosten (Standard aus, für den Verkauf) und Notizen (Standard an). Kein Name und keine E-Mail im PDF.
+- Handy-App: PDF wird erzeugt und über «Teilen» weitergegeben. Browser/PWA: Druckdialog, dort «Als PDF sichern».
+- Hinweis im PDF: Angaben selbst erfasst, nicht amtlich bestätigt.
+
+Technik:
+- HTML-Vorlage und Tests: `mobile/src/lib/export/serviceheft.ts`, `mobile/src/lib/serviceheft.test.ts` (Escaping, Sortierung, Kosten/Notizen, Dateiname).
+- Ausgabe: `mobile/src/lib/export/pdf.ts` (`expo-print` + `expo-sharing`, im Browser verstecktes iframe mit `print()`).
+- Neue Pakete: `expo-print ~58.0.9`, `expo-sharing ~58.0.24` (Versionen laut Expo SDK 58). Keine Migration.
+
+Später möglich: teilbarer Link (öffentliche, widerrufbare Ansicht), Belege/Fotos anhängen (6.2), Werkstattname pro Eintrag.

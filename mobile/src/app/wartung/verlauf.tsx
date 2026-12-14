@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
 import { Pressable, Text, View } from 'react-native';
 
-import { Body, Card, ErrorBox, Loading, Screen, Small } from '@/components/ui';
+import { Body, Button, Card, ErrorBox, Loading, Screen, Small } from '@/components/ui';
 import { deleteMaintenanceEvent, getMaintenanceEvents, getTaskTypes, motorcycleTitle } from '@/lib/data';
 import { formatDate, formatKm, formatNumber } from '@/lib/format';
 import { useGarage } from '@/lib/garage';
@@ -46,6 +46,7 @@ export default function Verlauf() {
           <Body muted>Noch nichts eingetragen. Unter Home › «Wartung eintragen» kannst du erledigte Arbeiten erfassen.</Body>
         </Card>
       ) : null}
+      {current ? <Button label="Serviceheft als PDF" variant="secondary" onPress={() => router.push('/fahrzeug/serviceheft')} /> : null}
       {total > 0 ? <Small>Kosten total: CHF {formatNumber(total)}</Small> : null}
       {data?.events.map((e) => (
         <Pressable key={e.id} onLongPress={() => remove(e.id)} accessibilityHint="Lange drücken zum Löschen">
