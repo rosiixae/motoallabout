@@ -58,8 +58,8 @@ Stand: 13.12.2026 · Bereich: `mobile/src/app/admin/**`, `mobile/src/lib/admin/*
 - `/admin/katalog`: alle Varianten mit Suche und Filter nach Status (offen, prüfen, geprüft), Anzahl Intervalle und wie viele davon nicht geprüft sind.
 - `/admin/katalog/[id]`: Modell in der App ein-/ausblenden; Variante bearbeiten (Bezeichnung, Baujahre, Hubraum, Öl, Ölmenge, Notiz, Status); Quellen der Variante; jedes Intervall mit km, Monaten, «erstmals bei», Notiz, Status und eigenen Quellen; Intervall hinzufügen (nur Wartungsarten, die zum Antrieb passen) und löschen.
 - `/admin/katalog/neu`: neues Modell mit erster Variante (Marke wird angelegt, falls neu). Aus «Fehlende Modelle» vorausgefüllt.
-- `/admin/katalog/handerfasst`: «Fehlende Modelle», Antippen öffnet «Neues Modell».
-- Regeln in der App: «geprüft» geht nur mit mindestens einer Quelle (Quellenpflicht). Neue Intervalle starten höchstens mit «prüfen». Neue Quellen bekommen den nächsten freien Code `A<n>` und das heutige Datum als «abgerufen am».
+- `/admin/katalog/handerfasst` (Knopf und Seite heissen «Fehlende Modelle»): Antippen öffnet «Neues Modell».
+- Regeln in der App: «geprüft» geht nur mit mindestens einer Quelle (Quellenpflicht). Wird bei «geprüft» die letzte Quelle entfernt, springt der Status automatisch auf «prüfen» zurück, mit Hinweis. Neue Intervalle starten höchstens mit «prüfen». Neue Quellen bekommen den nächsten freien Code `A<n>` und das heutige Datum als «abgerufen am».
 - Code: `src/lib/admin/catalog.ts` (Daten), `src/lib/admin/catalogEditors.tsx` (Eingabe-Bausteine).
 
 ### Noch nicht

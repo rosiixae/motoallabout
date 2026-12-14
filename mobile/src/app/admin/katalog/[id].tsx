@@ -9,6 +9,7 @@ import {
   fetchTaskTypes,
   linkIntervalSource,
   linkVariantSource,
+  setIntervalStatus,
   unlinkIntervalSource,
   unlinkVariantSource,
   updateModel,
@@ -31,6 +32,7 @@ export default function AdminCatalogVariant() {
     return { variant, taskTypes, sources };
   }, [id]);
   const [newTask, setNewTask] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
 
   const v = data?.variant ?? null;
   const goBack = () => (router.canGoBack() ? router.back() : router.replace('/admin/katalog' as Href));
@@ -62,6 +64,12 @@ export default function AdminCatalogVariant() {
             {[variantSub(v), `zuletzt geändert ${formatDate(new Date(v.updated_at))}`].filter(Boolean).join(' · ')}
           </Small>
 
+          {notice ? (
+            <Card style={{ gap: 8 }}>
+              <View accessibilityRole="alert" accessibilityLiveRegion="polite"><Body>{notice}</Body></View>
+              <Button label="OK" variant="ghost" onPress={() => setNotice(null)} />
+            </Card>
+          ) : null}
           <ModelCard variant={v} onSaved={reload} />
           <VariantCard variant={v} onSaved={reload} />
 
@@ -76,6 +84,11 @@ export default function AdminCatalogVariant() {
               }}
               onUnlink={async (sid) => {
                 await unlinkVariantSource(v.id, sid);
+                // Quellenpflicht: ohne Quelle kann «geprüft» nicht bleiben
+                if (v.data_status_code === 'verified' && v.model_variant_sources.length <= 1) {
+                  await updateVariant(v.id, { data_status_code: 'to_check' });
+                  setNotice('Die letzte Quelle der Variante ist entfernt. Der Status steht darum wieder auf «prüfen».');
+                }
                 await reload();
               }}
               onSourceCreated={addSource}
@@ -100,6 +113,11 @@ export default function AdminCatalogVariant() {
               }}
               onUnlinkSource={async (iid, sid) => {
                 await unlinkIntervalSource(iid, sid);
+                // Quellenpflicht: ohne Quelle kann «geprüft» nicht bleiben
+                if (iv.data_status_code === 'verified' && iv.model_maintenance_interval_sources.length <= 1) {
+                  await setIntervalStatus(iid, 'to_check');
+                  setNotice(`Die letzte Quelle von «${taskName(iv.task_type_code)}» ist entfernt. Der Status steht darum wieder auf «prüfen».`);
+                }
                 await reload();
               }}
               onSourceCreated={addSource}

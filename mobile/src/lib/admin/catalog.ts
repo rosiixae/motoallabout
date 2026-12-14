@@ -176,6 +176,10 @@ export async function updateInterval(id: string, values: IntervalValues): Promis
   checkOk(await supabase.from('model_maintenance_intervals').update(intervalRow(values)).eq('id', id));
 }
 
+export async function setIntervalStatus(id: string, status: DataStatus): Promise<void> {
+  checkOk(await supabase.from('model_maintenance_intervals').update({ data_status_code: status }).eq('id', id));
+}
+
 export async function createInterval(variantId: string, taskType: string, values: IntervalValues): Promise<void> {
   checkOk(await supabase.from('model_maintenance_intervals').insert({ model_variant_id: variantId, task_type_code: taskType, ...intervalRow(values) }));
 }

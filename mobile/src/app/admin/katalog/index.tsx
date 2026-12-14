@@ -32,7 +32,7 @@ export default function AdminCatalog() {
     <Screen title="Modellkatalog" kicker="Admin" maxWidth={CONTENT_MAX_WIDTH} onBack={() => (router.canGoBack() ? router.back() : router.replace('/admin'))}>
       <View style={{ flexDirection: 'row', gap: 12, flexWrap: 'wrap' }}>
         <Button label="Neues Modell" icon="plus" onPress={() => router.push('/admin/katalog/neu' as Href)} />
-        <Button label="Von Hand erfasste Motorräder" variant="secondary" onPress={() => router.push('/admin/katalog/handerfasst' as Href)} />
+        <Button label="Fehlende Modelle" variant="secondary" onPress={() => router.push('/admin/katalog/handerfasst' as Href)} />
       </View>
 
       <Field label="Suchen" placeholder="Marke oder Modell" value={search} onChangeText={setSearch} autoCorrect={false} inputMode="search" />
