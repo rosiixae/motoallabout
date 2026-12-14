@@ -1,0 +1,13 @@
+<!-- MotoAllAbout · E-Mail-Vorlage «Dein Anmelde-Link» (Supabase Auth). Anleitung: supabase/templates/README.md -->
+<div style="font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.5; color: #16191D; max-width: 520px; margin: 0 auto; padding: 24px;">
+  <p style="font-size: 22px; font-weight: bold; margin: 0 0 16px;">MotoAllAbout</p>
+  <p style="font-size: 20px; font-weight: bold; margin: 0 0 12px;">Dein Anmelde-Link</p>
+  <p>Hallo</p>
+  <p>Hier ist dein Link, um dich bei MotoAllAbout anzumelden. Er gilt nur einmal.</p>
+  <p style="margin: 24px 0;"><a href="{{ .ConfirmationURL }}" style="background: #C2410C; color: #FFFFFF; text-decoration: none; font-weight: bold; padding: 14px 22px; border-radius: 10px; display: inline-block;">Jetzt anmelden</a></p>
+  <p style="font-size: 13px; color: #5B6168;">Knopf geht nicht? Kopiere diesen Link in den Browser:<br><a href="{{ .ConfirmationURL }}" style="color: #C2410C; word-break: break-all;">{{ .ConfirmationURL }}</a></p>
+  <p>Oder gib in der App diesen Code ein:</p>
+  <p style="font-size: 28px; font-weight: bold; letter-spacing: 6px; margin: 8px 0 24px;">{{ .Token }}</p>
+  <p style="font-size: 13px; color: #5B6168; margin-top: 32px;">Du wolltest dich nicht anmelden? Dann ignoriere dieses Mail.</p>
+  <p style="font-size: 13px; color: #5B6168;">Freundliche Grüsse<br>MotoAllAbout</p>
+</div>
