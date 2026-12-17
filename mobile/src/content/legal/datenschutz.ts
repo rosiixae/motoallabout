@@ -11,7 +11,7 @@ export const datenschutz: LegalDoc = {
   description: 'Welche Daten MotoAllAbout bearbeitet, wozu, bei welchen Anbietern und welche Rechte du hast.',
   updated: LEGAL_UPDATED,
   intro: [
-    'Uns ist wichtig, dass du weisst, was mit deinen Daten passiert. Hier erklären wir in einfachen Worten, welche Daten MotoAllAbout bearbeitet, wozu und wie lange.',
+    'Uns ist wichtig, dass du weisst, was mit deinen Daten passiert. Hier erklären wir in einfachen Worten, welche Daten MotoAllAbout bearbeitet, wozu und wie lange. Wir verkaufen keine Daten und zeigen keine Werbung.',
   ],
   sections: [
     {
@@ -71,7 +71,7 @@ export const datenschutz: LegalDoc = {
     {
       heading: '6. Anbieter, die für uns arbeiten',
       blocks: [
-        'Wir geben deine Daten nur an Dienstleister weiter, die wir für den Betrieb brauchen. Sie bearbeiten die Daten in unserem Auftrag und nach unseren Vorgaben:',
+        'Wir verkaufen deine Daten nicht und geben sie nicht für Werbung weiter. Wir geben sie nur an Dienstleister weiter, die wir für den Betrieb brauchen. Sie bearbeiten die Daten in unserem Auftrag und nach unseren Vorgaben:',
         {
           list: [
             'Supabase Inc. (USA): Datenbank, Anmeldung und Versand der Konto-E-Mails. Die Daten liegen in einem Rechenzentrum in der EU (Irland).',

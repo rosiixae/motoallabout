@@ -7,7 +7,7 @@ Stand: 13.12.2026
 - Abschnitte: Kopf (Nutzen, «Gratis starten», «Anmelden»; Bild folgt mit dem Designkit, bis dahin kein sichtbarer Platzhalter), Funktionen (6 Karten), So funktioniert's (3 Schritte), Installationsanleitung PWA (iPhone/Android), Häufige Fragen (aufklappbar), Abschluss-Aufruf, Fusszeile.
 - Bausteine in `mobile/src/components/PublicPage.tsx`: `PageHead`, `PublicPage` (jetzt mit Fusszeile), `Section`, `CardGrid` (ab 720 px Spalten), `FeatureCard`, `NumberedItem`, `FaqItem`, `PublicFooter`. Nur Farben aus `theme.tsx` und Stile aus `ui.tsx`.
 - Design-Überarbeitung (WS8): Bild/Screenshot im Kopf ergänzen, OG-Bild neu machen; sonst reicht das Theme.
-- Entscheid «Gratis starten»: bleibt (Gratis-Stufe bleibt). Die FAQ verspricht nichts Weiteres: «Sollten später Funktionen etwas kosten, informieren wir dich rechtzeitig vorher.» Aussagen wie «Grundfunktionen bleiben gratis», «keine Werbung», «kein Datenverkauf» erst nach Rosalies Bestätigung (Frage liegt bei ihr).
+- Entscheid Rosalie 17.12.2026: App vorerst gratis, **keine Werbung, kein Datenverkauf** (fest zugesagt). Grundfunktionen bleiben *wahrscheinlich* gratis, später Abo für erweiterte Funktionen. Darum nirgends «für immer gratis» versprechen, sondern: «Die Grundfunktionen sollen gratis bleiben», «nichts wird ohne deine Zustimmung kostenpflichtig». «Gratis starten» bleibt.
 - **Bewerben erst mit Rechtsseiten**: Die Landing wird erst geteilt/beworben, wenn Datenschutz und Impressum mit echten Angaben online sind.
 - Nur Funktionen nennen, die live sind. Saison-Checklisten/Serviceheft (WS6) erst nach deren Merge ergänzen.
 
@@ -26,7 +26,8 @@ Stand: 13.12.2026
 - Datenschutz nach revDSG (Art. 19 ff.) und DSGVO: Verantwortliche, Datenarten, Zwecke und Rechtsgrundlagen, eigene Statistik `app_events` (Hinweis aus WS1: Datenarten, Zweck, Konto-ID wird beim Löschen entfernt), lokaler Speicher statt Cookies, Auftragsbearbeiter Supabase (EU, Irland, `eu-west-1`) und Vercel, Übermittlung USA (DPF bzw. Standardvertragsklauseln), Aufbewahrung, Rechte, EDÖB, Sicherheit.
 - Web-Push (WS5) ist seit 14.12. drin: Push-Dienste Google/Apple/Mozilla/Microsoft, Abo pro Browser, geplante Erinnerungen 60 Tage, Versand-Protokoll 180 Tage. Landing-FAQ «Bekomme ich Erinnerungen?» angepasst.
 - **Muss nachgeführt werden**, sobald es live ist: E-Mail-Dienst/SMTP und E-Mail-Wochenzusammenfassung (WS3/WS5/WS7, heute ausgeblendet; dann E-Mail-Dienst z. B. Resend nennen: erhält Adresse und Inhalt der Zusammenfassung), Fehler-Monitoring und Besucherstatistik (WS7), Fotos/Belege (WS6), Zahlungen/Stripe (WS9, plus eigene Abo-Bedingungen).
-- Versprechen: Aussagen wie «keine Werbung», «kein Datenverkauf», «Grundfunktionen bleiben gratis» stehen nicht drin, bis Rosalie sie bestätigt.
+- Versprechen (seit 17.12.): «keine Werbung» und «kein Datenverkauf» stehen in Datenschutz, Nutzungsbedingungen (Werbung) und FAQ. Wer später Werbung oder Datenweitergabe einführen will, muss diese Texte und die Nutzer vorher informieren.
+- Offline: Persönliche Daten werden nicht offline im Browser gespeichert (Entscheid Rosalie 17.12., passt zu Ziffer 5).
 - Aufbewahrung Kontakt-Nachrichten «höchstens zwei Jahre»: braucht eine Löschroutine (mit 2.4 bzw. WS4 umsetzen).
 - Nutzungsbedingungen: Richtwerte statt Werkstatt, Konto, Verbote, Inhalte, Verfügbarkeit, Haftung soweit gesetzlich zulässig, Änderungen, Schweizer Recht.
 

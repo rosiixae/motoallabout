@@ -84,7 +84,7 @@ export const install = {
 export const faq = [
   {
     q: 'Was kostet MotoAllAbout?',
-    a: 'Starten ist gratis. Sollten später Funktionen etwas kosten, informieren wir dich rechtzeitig vorher.',
+    a: 'MotoAllAbout ist im Moment gratis. Später planen wir ein Abo für erweiterte Funktionen. Die Grundfunktionen sollen gratis bleiben. Bevor etwas kostet, informieren wir dich rechtzeitig, und nichts wird ohne deine Zustimmung kostenpflichtig.',
   },
   {
     q: 'Ist mein Motorrad dabei?',
@@ -97,6 +97,10 @@ export const faq = [
   {
     q: 'Bekomme ich Erinnerungen?',
     a: 'Ja. Schalte im Profil unter «Erinnerungen» die Mitteilungen ein. Auf iPhone und iPad geht das nur, wenn du die App auf den Home-Bildschirm gelegt hast (ab iOS 16.4).',
+  },
+  {
+    q: 'Gibt es Werbung? Werden meine Daten verkauft?',
+    a: 'Nein. Es gibt keine Werbung in der App, und wir verkaufen keine Daten.',
   },
   {
     q: 'Wo sind meine Daten gespeichert?',

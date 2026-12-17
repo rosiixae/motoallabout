@@ -16,7 +16,7 @@ export const nutzungsbedingungen: LegalDoc = {
       heading: '1. Was MotoAllAbout bietet',
       blocks: [
         'MotoAllAbout hilft dir, Wartung, Termine und Pflege deines Motorrads im Blick zu behalten. Dazu gehören unter anderem Fälligkeiten nach Datum und Kilometern, ein Kalender, Erklärungen zu Warnleuchten, Tipps und ein Ratgeber für den Kauf einer Occasion.',
-        'Die Nutzung ist heute gratis. Wir können später Funktionen gegen Bezahlung anbieten. Dafür gelten dann eigene Bedingungen, die du vorher siehst und annehmen musst.',
+        'Die Nutzung ist heute gratis, und die App zeigt keine Werbung. Wir planen, später erweiterte Funktionen gegen Bezahlung (Abo) anzubieten. Dafür gelten dann eigene Bedingungen, die du vorher siehst und annehmen musst. Ohne deine Zustimmung wird nichts kostenpflichtig.',
       ],
     },
     {
