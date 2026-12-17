@@ -14,7 +14,9 @@ const NO_INSTALL_HINT = ['(public)', '(auth)', 'admin', 'onboarding'];
 function Bar({ tone, children }: { tone: 'warning' | 'info'; children: React.ReactNode }) {
   return (
     <View
-      accessibilityRole="alert"
+      // Warnung (keine Verbindung) sofort vorlesen, Hinweise nur höflich
+      accessibilityRole={tone === 'warning' ? 'alert' : 'summary'}
+      aria-live={tone === 'warning' ? 'assertive' : 'polite'}
       style={{
         paddingHorizontal: 16,
         paddingVertical: 10,
@@ -70,7 +72,7 @@ export function PwaBanner() {
         ) : (
           <>
             <Body>Tipp: Lege MotoAllAbout auf deinen Home-Bildschirm. Dann geht es wie eine App, mit Erinnerungen.</Body>
-            <Small>In Safari unten auf «Teilen» tippen, dann «Zum Home-Bildschirm».</Small>
+            <Small>In Safari auf «Teilen» tippen (unten oder im Menü «…»), dann «Zum Home-Bildschirm».</Small>
             <Button label="Verstanden" variant="ghost" onPress={install.dismiss} />
           </>
         )}
