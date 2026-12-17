@@ -72,7 +72,7 @@ Grenzen gegen Missbrauch: höchstens 100 Erinnerungen pro Abgleich, 500 pro Pers
 3. **Installieren** (nur angemeldet, nicht auf Landing/Login/Admin/Onboarding): Chrome/Android mit Knopf «Installieren», iPhone-Safari mit Anleitung «Teilen → Zum Home-Bildschirm». «Später» blendet ihn 30 Tage aus.
 Logik in `src/lib/pwa.ts` (`useOnline`, `useUpdateAvailable`, `useInstallHint`).
 
-**Offline-Daten (Entscheid):** Persönliche Daten werden bewusst *nicht* dauerhaft im Browser gespeichert (geteilte Geräte, Datenschutz; so steht es schon in `sw.js`). Ohne Netz bleibt sichtbar, was im offenen Fenster schon geladen ist, und die Meldung oben erklärt es. Ein echter Offline-Speicher wäre ein eigener Entscheid (Frage an Rosalie).
+**Offline-Daten (Entscheid):** Persönliche Daten werden bewusst *nicht* dauerhaft im Browser gespeichert (geteilte Geräte, Datenschutz; so steht es schon in `sw.js`). Ohne Netz bleibt sichtbar, was im offenen Fenster schon geladen ist, und die Meldung oben erklärt es. Rosalie hat das am 17.12.2026 bestätigt: Daten werden nicht offline gespeichert.
 
 ### Manifest (5.5)
 `id`, `categories` ergänzt. Icons 192, 512, maskable 512, Apple-Touch und Favicon sind da (Platzhalter bis zum Designkit, WS8). Lighthouse hat seit Version 12 keine eigene PWA-Wertung mehr; geprüft wurden die Installierbarkeits-Kriterien von Chrome (Manifest mit Name, Icons 192/512, `start_url`, `display: standalone`, Service Worker mit fetch-Handler): erfüllt.
